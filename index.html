@@ -616,7 +616,16 @@ function qFilter() {
     list.appendChild(b);
   });
 }
+let qFontSize = Number(localStorage.getItem('sakeenah_quran_font')) || 24;
 
+function qChangeFont(change) {
+  qFontSize = Math.max(18, Math.min(40, qFontSize + change));
+
+  document.getElementById('qVerses').style.fontSize =
+    qFontSize + 'px';
+
+  localStorage.setItem('sakeenah_quran_font', qFontSize);
+ }
 async function qOpen(number, ayah) {
   qCurrent = number;
   const reader = document.getElementById('qReader');
