@@ -531,7 +531,19 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
       <audio id="qAudio" controls style="width:100%"></audio>
       <p id="qAudioStatus" class="sub">اختر السورة ثم اضغط تشغيل</p>
     </div>
+<div class="card" style="text-align:center">
+  <p id="qPageLabel">صفحة 1 من 604</p>
 
+  <div style="display:flex;gap:10px;justify-content:center">
+    <button class="action" onclick="qChangePage(-1)">← السابقة</button>
+    <button class="action" onclick="qChangePage(1)">التالية →</button>
+  </div>
+
+  <div style="margin-top:15px">
+    <button class="action" onclick="qChangeFont(2)">تكبير الخط +</button>
+    <button class="action" onclick="qChangeFont(-2)">تصغير الخط −</button>
+  </div>
+</div>
     <div id="qVerses" style="font-size:24px;line-height:2.4;text-align:center"></div>
 
     <button class="action" onclick="qComplete()">✓ أنهيت قراءة السورة</button>
