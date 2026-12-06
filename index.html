@@ -162,7 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0}
 const $=id=>document.getElementById(id);
 function getNum(k){return Number(localStorage.getItem(k)||0)}
 function setNum(k,v){localStorage.setItem(k,String(v))}
-
+function $(id){return document.getElementById(id)}
 function showPage(id,btn){
   document.querySelectorAll('.page').forEach(p=>{
     p.classList.remove('active');
