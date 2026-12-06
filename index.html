@@ -214,15 +214,111 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
 </section>
  
 
- <section id="quran" class="page">
+ 
+<section id="quran" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
+
+  <h1 class="section-title">📖 القرآن الكريم</h1>
+  <p class="sub">اقرأ القرآن الكريم واختر السورة التي تريدها</p>
+
   <div class="card">
-   <h1>القرآن الكريم</h1>
-   <p class="sub">افتح المصحف من مصدر متخصص موثوق.</p>
-   <a class="action" style="display:inline-block;text-decoration:none" href="https://quran.com/" target="_blank" rel="noopener">فتح القرآن الكريم</a>
+    <input
+      id="sakeenahSurahSearch"
+      type="text"
+      placeholder="🔍 ابحث عن اسم السورة..."
+      oninput="sakeenahFilterSurahs()"
+      style="width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;font-size:16px"
+    />
+
+    <p id="sakeenahSurahStatus">جارٍ تحميل فهرس السور...</p>
+
+    <div id="sakeenahSurahList"></div>
+
+    <div id="sakeenahSurahFallback" hidden>
+      <p>تعذر تحميل الفهرس حالياً.</p>
+      <a href="https://quran.com/" target="_blank" rel="noopener">
+        فتح القرآن الكريم
+      </a>
+    </div>
   </div>
-  <div class="note">سنضيف قراءة القرآن داخل سكينة لاحقاً بعد التأكد من مصدر النص والتلاوات وحقوق استخدامها.</div>
- </section>
+
+  <div class="note">
+    مصدر فهرس السور: Quran.com
+  </div>
+</section>
+
+<script>
+let sakeenahSurahs = [];
+
+async function sakeenahLoadSurahs() {
+  const status = document.getElementById('sakeenahSurahStatus');
+  const list = document.getElementById('sakeenahSurahList');
+  const fallback = document.getElementById('sakeenahSurahFallback');
+
+  try {
+    const response = await fetch(
+      'https://api.quran.com/api/v4/chapters?language=ar'
+    );
+
+    if (!response.ok) throw new Error('تحميل الفهرس فشل');
+
+    const data = await response.json();
+    sakeenahSurahs = data.chapters;
+
+    sakeenahFilterSurahs();
+  } catch (error) {
+    status.textContent = 'لم نتمكن من تحميل السور.';
+    fallback.hidden = false;
+  }
+}
+
+function sakeenahFilterSurahs() {
+  const search = document.getElementById(
+    'sakeenahSurahSearch'
+  ).value.trim();
+
+  const list = document.getElementById('sakeenahSurahList');
+  const status = document.getElementById('sakeenahSurahStatus');
+
+  list.innerHTML = '';
+
+  const results = sakeenahSurahs.filter(function(surah) {
+    return surah.name_arabic.includes(search) ||
+      String(surah.id).includes(search);
+  });
+
+  status.textContent = 'عدد السور: ' + results.length;
+
+  results.forEach(function(surah) {
+    const item = document.createElement('a');
+
+    item.href = 'https://quran.com/' + surah.id;
+    item.target = '_blank';
+    item.rel = 'noopener';
+    item.style.cssText =
+      'display:flex;justify-content:space-between;align-items:center;' +
+      'padding:14px;margin:8px 0;border-radius:12px;' +
+      'background:#EAF5ED;color:#176B45;text-decoration:none;';
+
+    const name = document.createElement('b');
+    name.textContent = surah.id + '. ' + surah.name_arabic;
+
+    const verses = document.createElement('span');
+    verses.textContent = surah.verses_count + ' آية';
+
+    item.appendChild(name);
+    item.appendChild(verses);
+    list.appendChild(item);
+  });
+
+  if (results.length === 0) {
+    status.textContent = 'لم نجد سورة بهذا الاسم.';
+  }
+}
+
+sakeenahLoadSurahs();
+</script>
+ 
 
  <section id="prayer" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
