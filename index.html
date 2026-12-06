@@ -508,107 +508,241 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
 
  
 <section id="quran" class="page">
+<section id="quran" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
 
   <h1 class="section-title">📖 القرآن الكريم</h1>
-  <p class="sub">اقرأ القرآن الكريم واختر السورة التي تريدها</p>
+  <p class="sub">المصحف الشريف — 114 سورة</p>
 
   <div class="card">
-    <input
-      id="sakeenahSurahSearch"
-      type="text"
-      placeholder="🔍 ابحث عن اسم السورة..."
-      oninput="sakeenahFilterSurahs()"
-      style="width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;font-size:16px"
-    />
-
-    <p id="sakeenahSurahStatus">جارٍ تحميل فهرس السور...</p>
-
-    <div id="sakeenahSurahList"></div>
-
-    <div id="sakeenahSurahFallback" hidden>
-      <p>تعذر تحميل الفهرس حالياً.</p>
-      <a href="https://quran.com/" target="_blank" rel="noopener">
-        فتح القرآن الكريم
-      </a>
-    </div>
+    <input id="qSearch" placeholder="🔍 ابحث عن سورة..." oninput="qFilter()">
+    <p id="qStatus">جارٍ تحميل السور...</p>
+    <div id="qList"></div>
   </div>
 
-  <div class="note">
-    مصدر فهرس السور: Quran.com
+  <div class="card" id="qReader" hidden>
+    <h2 id="qTitle">السورة</h2>
+    <p id="qInfo" class="sub"></p>
+
+    <label>🎧 اختر القارئ</label>
+    <select id="qReciter" onchange="qLoadAudio()">
+      <option value="ar.alafasy">مشاري العفاسي</option>
+      <option value="ar.abdulsamad">عبد الباسط عبد الصمد</option>
+      <option value="ar.husary">محمود خليل الحصري</option>
+      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+    </select>
+
+    <div style="text-align:center;margin:15px">
+      <button class="action" onclick="qPlay()">▶ تشغيل التلاوة</button>
+      <button class="action secondary" onclick="qPause()">⏸ إيقاف</button>
+    </div>
+
+    <p id="qAudioStatus" class="sub"></p>
+    <div id="qVerses" style="font-size:23px;line-height:2.3;text-align:center"></div>
+
+    <button class="action" onclick="qComplete()">✓ أنهيت قراءة السورة</button>
+    <p id="qCompleteStatus" class="sub"></p>
+  </div>
+
+  <div class="card">
+    <h3>📌 آخر موضع قراءة</h3>
+    <p id="qSaved">لم تحفظ موضع قراءة بعد</p>
+    <button class="action" onclick="qResume()">متابعة القراءة</button>
+  </div>
+
+  <div class="card">
+    <h3>🌿 تقدّم الختمة</h3>
+    <p id="qProgress">أنهيت قراءة 0 من 114 سورة</p>
   </div>
 </section>
 
 <script>
-let sakeenahSurahs = [];
+let qSurahs = [];
+let qCurrent = 0;
+let qAudioList = [];
+let qAudioIndex = 0;
+let qPlayer = new Audio();
 
-async function sakeenahLoadSurahs() {
-  const status = document.getElementById('sakeenahSurahStatus');
-  const list = document.getElementById('sakeenahSurahList');
-  const fallback = document.getElementById('sakeenahSurahFallback');
+const qSavedKey = 'sakeenah_quran_saved';
+const qDoneKey = 'sakeenah_quran_done';
 
+async function qInit() {
   try {
-    const response = await fetch(
-      'https://api.quran.com/api/v4/chapters?language=ar'
-    );
-
-    if (!response.ok) throw new Error('تحميل الفهرس فشل');
-
-    const data = await response.json();
-    sakeenahSurahs = data.chapters;
-
-    sakeenahFilterSurahs();
-  } catch (error) {
-    status.textContent = 'لم نتمكن من تحميل السور.';
-    fallback.hidden = false;
+    const r = await fetch('https://api.alquran.cloud/v1/surah');
+    const d = await r.json();
+    if (d.code !== 200) throw new Error();
+    qSurahs = d.data;
+    qFilter();
+    qRenderProgress();
+    qRenderSaved();
+  } catch(e) {
+    document.getElementById('qStatus').textContent =
+      'تعذر تحميل السور. تحقق من اتصال الإنترنت وحاول مجدداً.';
   }
 }
 
-function sakeenahFilterSurahs() {
-  const search = document.getElementById(
-    'sakeenahSurahSearch'
-  ).value.trim();
-
-  const list = document.getElementById('sakeenahSurahList');
-  const status = document.getElementById('sakeenahSurahStatus');
-
+function qFilter() {
+  const search = document.getElementById('qSearch').value.trim();
+  const list = document.getElementById('qList');
   list.innerHTML = '';
 
-  const results = sakeenahSurahs.filter(function(surah) {
-    return surah.name_arabic.includes(search) ||
-      String(surah.id).includes(search);
+  const results = qSurahs.filter(s =>
+    s.name.includes(search) ||
+    s.englishName.toLowerCase().includes(search.toLowerCase()) ||
+    String(s.number).includes(search)
+  );
+
+  document.getElementById('qStatus').textContent =
+    'عدد السور: ' + results.length;
+
+  results.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'action';
+    b.style.cssText = 'width:100%;margin:5px 0';
+    b.textContent = s.number + ' - ' + s.name;
+    b.onclick = () => qOpen(s.number);
+    list.appendChild(b);
   });
+}
 
-  status.textContent = 'عدد السور: ' + results.length;
+async function qOpen(number, ayahNumber) {
+  qCurrent = number;
+  const reader = document.getElementById('qReader');
+  reader.hidden = false;
+  document.getElementById('qTitle').textContent =
+    qSurahs[number - 1].name;
+  document.getElementById('qInfo').textContent = 'جارٍ تحميل الآيات...';
+  document.getElementById('qVerses').textContent = '';
+  document.getElementById('qAudioStatus').textContent = '';
 
-  results.forEach(function(surah) {
-    const item = document.createElement('a');
+  localStorage.setItem(qSavedKey, JSON.stringify({
+    surah: number,
+    ayah: ayahNumber || 1
+  }));
+  qRenderSaved();
 
-    item.href = 'https://quran.com/' + surah.id;
-    item.target = '_blank';
-    item.rel = 'noopener';
-    item.style.cssText =
-      'display:flex;justify-content:space-between;align-items:center;' +
-      'padding:14px;margin:8px 0;border-radius:12px;' +
-      'background:#EAF5ED;color:#176B45;text-decoration:none;';
+  reader.scrollIntoView({behavior:'smooth'});
 
-    const name = document.createElement('b');
-    name.textContent = surah.id + '. ' + surah.name_arabic;
+  try {
+    const r = await fetch(
+      'https://api.alquran.cloud/v1/surah/' + number + '/quran-uthmani'
+    );
+    const d = await r.json();
+    if (d.code !== 200) throw new Error();
 
-    const verses = document.createElement('span');
-    verses.textContent = surah.verses_count + ' آية';
+    const area = document.getElementById('qVerses');
+    d.data.ayahs.forEach(a => {
+      const span = document.createElement('span');
+      span.textContent = a.text + ' ۞ ';
+      span.id = 'qAyah' + a.numberInSurah;
+      span.style.cursor = 'pointer';
+      span.onclick = () => qSaveAyah(a.numberInSurah);
+      area.appendChild(span);
+    });
 
-    item.appendChild(name);
-    item.appendChild(verses);
-    list.appendChild(item);
-  });
+    document.getElementById('qInfo').textContent =
+      'عدد الآيات: ' + d.data.numberOfAyahs +
+      ' — اضغط على الآية لحفظ موضعك';
 
-  if (results.length === 0) {
-    status.textContent = 'لم نجد سورة بهذا الاسم.';
+    if (ayahNumber) {
+      document.getElementById('qAyah' + ayahNumber)
+        ?.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  } catch(e) {
+    document.getElementById('qInfo').textContent =
+      'تعذر تحميل الآيات. حاول مرة أخرى.';
   }
 }
 
-sakeenahLoadSurahs();
+function qSaveAyah(ayah) {
+  localStorage.setItem(qSavedKey, JSON.stringify({
+    surah:qCurrent, ayah:ayah
+  }));
+  qRenderSaved();
+  document.getElementById('qAudioStatus').textContent =
+    'تم حفظ موضع القراءة ❤️';
+}
+
+function qRenderSaved() {
+  const saved = JSON.parse(localStorage.getItem(qSavedKey) || 'null');
+  document.getElementById('qSaved').textContent = saved
+    ? 'سورة ' + qSurahs[saved.surah - 1]?.name + ' — الآية ' + saved.ayah
+    : 'لم تحفظ موضع قراءة بعد';
+}
+
+function qResume() {
+  const saved = JSON.parse(localStorage.getItem(qSavedKey) || 'null');
+  if (saved) qOpen(saved.surah, saved.ayah);
+}
+
+async function qLoadAudio() {
+  qPause();
+  if (!qCurrent) return;
+
+  document.getElementById('qAudioStatus').textContent =
+    'جارٍ تجهيز التلاوة...';
+
+  try {
+    const reciter = document.getElementById('qReciter').value;
+    const r = await fetch(
+      'https://api.alquran.cloud/v1/surah/' + qCurrent + '/' + reciter
+    );
+    const d = await r.json();
+    if (d.code !== 200) throw new Error();
+
+    qAudioList = d.data.ayahs.map(a => a.audio);
+    qAudioIndex = 0;
+    document.getElementById('qAudioStatus').textContent =
+      'التلاوة جاهزة';
+  } catch(e) {
+    document.getElementById('qAudioStatus').textContent =
+      'تعذر تجهيز التلاوة حالياً';
+  }
+}
+
+async function qPlay() {
+  if (!qAudioList.length) await qLoadAudio();
+  if (!qAudioList.length) return;
+
+  qPlayer.src = qAudioList[qAudioIndex];
+  qPlayer.play().catch(() => {
+    document.getElementById('qAudioStatus').textContent =
+      'اضغط تشغيل مرة أخرى';
+  });
+
+  qPlayer.onended = () => {
+    qAudioIndex++;
+    if (qAudioIndex < qAudioList.length) {
+      qPlayer.src = qAudioList[qAudioIndex];
+      qPlayer.play();
+    } else {
+      document.getElementById('qAudioStatus').textContent =
+        'انتهت تلاوة السورة';
+    }
+  };
+}
+
+function qPause() {
+  qPlayer.pause();
+}
+
+function qComplete() {
+  const done = JSON.parse(localStorage.getItem(qDoneKey) || '[]');
+  if (!done.includes(qCurrent)) done.push(qCurrent);
+  localStorage.setItem(qDoneKey, JSON.stringify(done));
+  qRenderProgress();
+  document.getElementById('qCompleteStatus').textContent =
+    'تم تسجيل إنجاز قراءة السورة 🌿';
+}
+
+function qRenderProgress() {
+  const done = JSON.parse(localStorage.getItem(qDoneKey) || '[]');
+  document.getElementById('qProgress').textContent =
+    'أنهيت قراءة ' + done.length + ' من 114 سورة';
+}
+
+qInit();
+                                         </script>
 </script>
  
 
