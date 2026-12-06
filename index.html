@@ -162,8 +162,38 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0}
 const $=id=>document.getElementById(id);
 function getNum(k){return Number(localStorage.getItem(k)||0)}
 function setNum(k,v){localStorage.setItem(k,String(v))}
-function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');else{const b=[...document.querySelectorAll('.bottom button')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));if(b)b.classList.add('on')}if(id==='tree')renderTree();if(id==='history')renderHistory();window.scrollTo(0,0)}
-let tasbih=getNum('sk_tasbih');$('tasbihCount').textContent=tasbih;
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  const page = document.getElementById(id);
+  if(!page){
+    alert('القسم غير موجود: '+id);
+    return;
+  }
+
+  page.classList.add('active');
+
+  document.querySelectorAll('.bottom button').forEach(b=>{
+    b.classList.remove('on');
+  });
+
+  if(btn){
+    btn.classList.add('on');
+  }else{
+    const b=[...document.querySelectorAll('.bottom button')]
+      .find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
+    if(b)b.classList.add('on');
+  }
+
+  if(id==='tree')renderTree();
+  if(id==='history')renderHistory();
+
+  window.scrollTo(0,0);
+ }
+ 
 function addTasbih(){tasbih++;setNum('sk_tasbih',tasbih);$('tasbihCount').textContent=tasbih;setNum('sk_growth',getNum('sk_growth')+1)}
 function resetTasbih(){tasbih=0;setNum('sk_tasbih',0);$('tasbihCount').textContent=0}
 function changeTasbih(){/* العداد العام محفوظ لجميع الأذكار */}
