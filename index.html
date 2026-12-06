@@ -320,14 +320,238 @@ sakeenahLoadSurahs();
 </script>
  
 
- <section id="prayer" class="page">
+
+<section id="prayer" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
+
+  <h1 class="section-title">🕌 مواقيت الصلاة</h1>
+
   <div class="card">
-   <h1>مواقيت الصلاة</h1>
-   <p class="sub">هذه الميزة لم تُفعّل بعد.</p>
-   <p>في النسخة القادمة سنضيف اختيار المدينة وطريقة حساب المواقيت، ثم نتحقق من النتائج قبل تفعيل التنبيهات.</p>
+    <h2>📍 موقعك ومواقيت الصلاة</h2>
+    <p id="prayerStatus">اختر طريقة تحديد موقعك لعرض المواقيت.</p>
+
+    <button class="action" onclick="sakeenahLocate()">
+      تحديد موقعي تلقائياً
+    </button>
+
+    <p>أو اختر مدينتك يدوياً:</p>
+
+    <input id="prayerCity" placeholder="اسم المدينة"
+      style="width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc">
+
+    <input id="prayerCountry" placeholder="اسم الدولة"
+      style="width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc">
+
+    <button class="action" onclick="sakeenahCity()">عرض المواقيت</button>
   </div>
- </section>
+
+  <div class="card" id="nextPrayerCard" hidden>
+    <p>الصلاة القادمة 🌿</p>
+    <h1 id="nextPrayerName">--</h1>
+    <h2 id="nextPrayerCountdown">--:--:--</h2>
+    <p>الوقت المتبقي للصلاة</p>
+  </div>
+
+  <div class="card" id="prayerTimesCard" hidden>
+    <h2>مواقيت الصلاة اليوم</h2>
+    <p id="prayerLocation"></p>
+    <div id="prayerTimesList"></div>
+  </div>
+
+  <div class="note">
+    موقعك لا يُستخدم إلا بعد موافقتك.
+  </div>
+</section>
+
+<script>
+let sakeenahPrayerData = null;
+let sakeenahPrayerTimer = null;
+
+async function sakeenahGetPrayer(url, locationName) {
+  const status = document.getElementById('prayerStatus');
+  status.textContent = 'جارٍ تحميل المواقيت...';
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Network error');
+
+    const result = await response.json();
+    if (result.code !== 200) throw new Error('API error');
+
+    sakeenahPrayerData = result.data;
+
+    document.getElementById('prayerLocation').textContent =
+      'الموقع: ' + locationName;
+
+    const names = [
+      ['Fajr','الفجر'],
+      ['Dhuhr','الظهر'],
+      ['Asr','العصر'],
+      ['Maghrib','المغرب'],
+      ['Isha','العشاء']
+    ];
+
+    const list = document.getElementById('prayerTimesList');
+    list.innerHTML = '';
+
+    names.forEach(function(item) {
+      const row = document.createElement('p');
+      row.style.cssText =
+        'display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd';
+
+      const name = document.createElement('b');
+      name.textContent = item[1];
+
+      const time = document.createElement('span');
+      time.textContent = sakeenahPrayerData.timings[item[0]];
+
+      row.appendChild(name);
+      row.appendChild(time);
+      list.appendChild(row);
+    });
+
+    document.getElementById('prayerTimesCard').hidden = false;
+    document.getElementById('nextPrayerCard').hidden = false;
+
+    status.textContent = 'تم تحميل المواقيت بنجاح ❤️';
+
+    if (sakeenahPrayerTimer) clearInterval(sakeenahPrayerTimer);
+    sakeenahUpdateCountdown();
+    sakeenahPrayerTimer = setInterval(sakeenahUpdateCountdown, 1000);
+
+  } catch (error) {
+    status.textContent =
+      'تعذر تحميل المواقيت. تحقق من الإنترنت وحاول مجدداً.';
+  }
+}
+
+function sakeenahLocate() {
+  const status = document.getElementById('prayerStatus');
+
+  if (!navigator.geolocation) {
+    status.textContent = 'المتصفح لا يدعم تحديد الموقع.';
+    return;
+  }
+
+  status.textContent = 'بانتظار موافقتك على الموقع...';
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      const url =
+        'https://api.aladhan.com/v1/timings?latitude=' +
+        lat + '&longitude=' + lon + '&method=3';
+
+      sakeenahGetPrayer(url, 'موقعك الحالي');
+    },
+    function() {
+      status.textContent =
+        'تعذر تحديد الموقع. يمكنك إدخال مدينتك يدوياً.';
+    },
+    { enableHighAccuracy: false, timeout: 15000 }
+  );
+}
+
+function sakeenahCity() {
+  const city = document.getElementById('prayerCity').value.trim();
+  const country = document.getElementById('prayerCountry').value.trim();
+
+  if (!city || !country) {
+    document.getElementById('prayerStatus').textContent =
+      'اكتب المدينة والدولة أولاً.';
+    return;
+  }
+
+  const url =
+    'https://api.aladhan.com/v1/timingsByCity?city=' +
+    encodeURIComponent(city) +
+    '&country=' + encodeURIComponent(country) +
+    '&method=3';
+
+  sakeenahGetPrayer(url, city + '، ' + country);
+}
+
+function sakeenahUpdateCountdown() {
+  if (!sakeenahPrayerData) return;
+
+  const timezone = sakeenahPrayerData.meta.timezone;
+
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date());
+
+  const values = {};
+  parts.forEach(function(part) {
+    values[part.type] = Number(part.value);
+  });
+
+  const now = Date.UTC(
+    values.year, values.month - 1, values.day,
+    values.hour, values.minute, values.second
+  );
+
+  const prayers = [
+    ['Fajr','الفجر'],
+    ['Dhuhr','الظهر'],
+    ['Asr','العصر'],
+    ['Maghrib','المغرب'],
+    ['Isha','العشاء']
+  ];
+
+  let next = null;
+
+  for (const prayer of prayers) {
+    const time = sakeenahPrayerData.timings[prayer[0]].split(' ')[0];
+    const p = time.split(':').map(Number);
+
+    const target = Date.UTC(
+      values.year, values.month - 1, values.day,
+      p[0], p[1], 0
+    );
+
+    if (target > now) {
+      next = { name: prayer[1], time: target };
+      break;
+    }
+  }
+
+  if (!next) {
+    const tomorrow = new Date(now + 86400000);
+    const p = sakeenahPrayerData.timings.Fajr
+      .split(' ')[0].split(':').map(Number);
+
+    next = {
+      name: 'الفجر',
+      time: Date.UTC(
+        tomorrow.getUTCFullYear(),
+        tomorrow.getUTCMonth(),
+        tomorrow.getUTCDate(),
+        p[0], p[1], 0
+      )
+    };
+  }
+
+  const remaining = Math.max(0, Math.floor((next.time - now) / 1000));
+
+  const h = String(Math.floor(remaining / 3600)).padStart(2, '0');
+  const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+  const s = String(remaining % 60).padStart(2, '0');
+
+  document.getElementById('nextPrayerName').textContent = next.name;
+  document.getElementById('nextPrayerCountdown').textContent =
+    h + ':' + m + ':' + s;
+}
+</script>
+ 
  <footer>سكينة · نسخة تجريبية أولى</footer>
 </main>
 <nav class="bottom">
