@@ -131,6 +131,7 @@ function readData(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e
 let data=readData();
 function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
 function showPage(id,btn){
+alert('زر القسم يعمل'); 
  const target=$(id);
  if(!target || !target.classList.contains('page')){alert('لم يتم العثور على هذا القسم.');return}
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
