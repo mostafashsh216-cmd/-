@@ -2,209 +2,165 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#176b45">
-<meta name="description" content="سكينة - رفيقك للذكر والقرآن والصلاة">
-<title>سكينة | SAKEENAH</title>
+<title>سكينة | رفيقك للذكر والقرآن</title>
 <style>
-:root{--g:#176b45;--g2:#21885a;--p:#eaf5ed;--bg:#f7faf7;--ink:#183329;--muted:#718078;--gold:#c99b42;--line:#e2ebe4;--white:#fff;--shadow:0 8px 24px #173b2410}
+:root{--green:#176b45;--green2:#23875b;--mint:#e9f5ee;--ink:#193328;--muted:#718078;--bg:#f6faf7;--white:#fff;--gold:#d7a83e;--line:#e3eee7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-button,input,select{font:inherit}button{cursor:pointer}
-header{background:linear-gradient(135deg,#145b3b,#21885a);color:#fff;padding:24px 18px 28px;border-radius:0 0 28px 28px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:500;opacity:.85}
-.pill{background:#ffffff20;border:1px solid #ffffff35;border-radius:99px;padding:7px 12px;font-size:12px}
-header h1{font-size:22px;margin:22px 0 3px}header p{margin:0;opacity:.9;font-size:14px}
-main{max-width:760px;margin:auto;padding:16px 14px 100px}
-.section-title{font-size:19px;margin:20px 2px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile,.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
-.tile{text-align:right;min-height:110px;color:var(--ink);display:flex;flex-direction:column;gap:3px}
-.tile .emoji{font-size:25px}.tile b{font-size:15px}.tile span:last-child{font-size:12px;color:var(--muted)}
-.card{margin:11px 0}.muted,.sub{color:var(--muted);font-size:13px}
+header{background:linear-gradient(135deg,#14583b,#23875b);color:white;padding:24px 18px 30px;border-radius:0 0 28px 28px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}header h1{margin:0;font-size:27px}header p{margin:8px 0 0;color:#e4f4e9}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.welcome{background:white;border-radius:18px;padding:16px;margin-top:-13px;box-shadow:0 5px 18px #174a3010}
+h2{font-size:21px;margin:8px 0 12px}h3{font-size:17px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}
+.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px 12px;text-align:center;cursor:pointer;min-height:104px;color:var(--ink);font:inherit;box-shadow:0 3px 10px #173d2608}
+.tile .emoji{font-size:26px;display:block}.tile b{display:block;margin-top:4px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font:inherit;cursor:pointer}
+button.secondary{background:var(--mint);color:var(--green)}button.gold{background:#fff4d8;color:#77520b}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;border:1px solid #d6e5db;border-radius:11px;padding:11px;width:100%;background:white;color:var(--ink);margin:5px 0 10px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.back{background:var(--mint);color:var(--green);margin-bottom:12px}
 .page{display:none}.page.active{display:block}
-.back{border:0;background:var(--p);color:var(--g);padding:9px 14px;border-radius:12px;margin:4px 0 12px;font-weight:700}
-h2{font-size:19px;margin:8px 0}h3{font-size:16px;margin:4px 0}
-.action{background:var(--g);color:#fff;border:0;border-radius:12px;padding:10px 15px;font-weight:700}
-.action.secondary{background:var(--p);color:var(--g)}.action.gold{background:#f6eedc;color:#775514}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.counter{font-size:42px;font-weight:800;color:var(--g);text-align:center;margin:14px}
-.circle{width:86px;height:86px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:26px;display:block;margin:12px auto;box-shadow:0 8px 20px #176b4533}
-input,select{border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink);max-width:100%}
-input[type=search]{width:100%;margin:8px 0}
-.dhikr{padding:14px;border-bottom:1px solid var(--line)}.dhikr:last-child{border:0}
-.dhikr p{font-size:19px;line-height:2;margin:7px 0}
-.smallbtn{border:0;background:var(--p);color:var(--g);border-radius:10px;padding:7px 12px;font-weight:700}
-.names-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:12px 0}
-.name-bubble{border:0;border-radius:50%;width:66px;height:66px;padding:4px;background:linear-gradient(145deg,#e2f4e7,#b9dfc4);color:#155b3a;font-size:12px;font-weight:800;box-shadow:0 3px 9px #174c2917}
-.name-bubble.selected{background:var(--g);color:white;transform:scale(1.06)}
-.name-meaning{background:#eff8f0;border:1px solid #d5ead9;border-radius:16px;padding:15px;text-align:center;min-height:72px}
-.verse{font-family:"Amiri","Traditional Arabic",serif;font-size:24px;line-height:2.1;text-align:center;padding:12px;border-bottom:1px solid var(--line)}
-.verse.active-verse{background:#edf7ef;border-radius:12px;color:var(--g)}
-.prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.prayer{background:#f1f7f2;padding:12px;border-radius:12px;text-align:center}.prayer b{display:block;color:var(--g)}
-.tree-wrap{text-align:center;background:linear-gradient(#f2faf3,#fff);border-radius:20px;padding:18px}
-.tree{font-size:100px;line-height:1.4;transition:transform .3s}.tree.grow{transform:scale(1.08)}
-.progress{height:10px;background:#e6eee7;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#65ad74,#176b45);width:0}
-.checkrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
-.checkrow input{width:19px;height:19px;accent-color:var(--g)}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.bottom button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px}.bottom button strong{font-size:19px}.bottom button.on{color:var(--g);font-weight:800}
-.notice{background:#fff8e9;border:1px solid #f0dfb9;color:#71561d;border-radius:12px;padding:10px;font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:11px;margin:28px 0}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.name-bubble{width:72px;height:72px;font-size:13px}}
+.muted{color:var(--muted);font-size:14px}.big-number{font-size:42px;font-weight:800;color:var(--green);text-align:center}
+.counter{width:155px;height:155px;border-radius:50%;margin:16px auto;background:var(--mint);border:7px solid #cce6d5;color:var(--green);font-size:35px;font-weight:800;display:grid;place-items:center}
+.verse{background:#fbfdfb;border:1px solid var(--line);padding:13px;border-radius:12px;margin:9px 0;font-size:19px;line-height:2.1}
+.verse.selected{border:2px solid var(--green);background:var(--mint)}
+.name-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.name-chip{border-radius:30px;background:var(--mint);color:var(--green);padding:8px 13px;border:1px solid #d5eadc}
+.checkline{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.checkline input{width:auto;margin:0;transform:scale(1.2)}
+.tree{font-size:78px;text-align:center;padding:10px}
+.progress{height:12px;background:#e7eee9;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffee;backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:10}
+.bottom button{background:transparent;color:#66766c;padding:7px 10px;font-size:12px}.bottom button.on{color:var(--green);font-weight:800}
+.small{font-size:13px}.center{text-align:center}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:3px 10px;border-radius:30px;font-size:12px}
+a{color:var(--green)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div class="brand">🌿 سكينة <small>SAKEENAH</small></div><div class="pill">مجاني للجميع</div></div>
- <h1>السلام عليك ورحمة الله 💚</h1>
- <p>رفيقك للذكر والقرآن والصلاة</p>
+ <div class="top"><div><h1>🌿 سكينة</h1><p>رفيقك للذكر والقرآن</p></div><span class="pill">سكينة للجميع، بلا مقابل</span></div>
 </header>
 <main>
 <section id="home" class="page active">
- <div class="card row"><div><b>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</b><div class="muted">الرعد: 28</div></div><span style="font-size:28px">🤍</span></div>
- <h2 class="section-title">أقسام سكينة</h2>
+ <div class="welcome"><h2>أهلاً بك في سكينة 💚</h2><div class="muted">خطوات صغيرة من الذكر والطاعة، بلا ضغط ولا لوم.</div></div>
+ <h2>أقسام التطبيق</h2>
  <div class="grid">
-  <button class="tile" onclick="showPage('tasbih')"><span class="emoji">📿</span><b>المسبحة</b><span>استغفار وأذكارك</span></button>
-  <button class="tile" onclick="showPage('adhkar')"><span class="emoji">🌅</span><b>الأذكار</b><span>الصباح والمساء والنوم</span></button>
-  <button class="tile" onclick="showPage('quran')"><span class="emoji">📖</span><b>القرآن الكريم</b><span>السور والآيات والتلاوة</span></button>
-  <button class="tile" onclick="showPage('prayer')"><span class="emoji">🕌</span><b>مواقيت الصلاة</b><span>حسب مدينتك</span></button>
-  <button class="tile" onclick="showPage('names')"><span class="emoji">🍇</span><b>أسماء الله الحسنى</b><span>99 اسماً ومعانيها</span></button>
-  <button class="tile" onclick="showPage('hadith')"><span class="emoji">📜</span><b>أحاديث نبوية</b><span>من هدي النبي ﷺ</span></button>
-  <button class="tile" onclick="showPage('tree')"><span class="emoji">🌳</span><b>شجرة الطمأنينة</b><span>تابع تقدمك الشخصي</span></button>
-  <button class="tile" onclick="showPage('challenge')"><span class="emoji">🎯</span><b>تحدّي اليوم</b><span>خطوات صغيرة نافعة</span></button>
-  <button class="tile" onclick="showPage('qibla')"><span class="emoji">🧭</span><b>اتجاه القبلة</b><span>احسب اتجاه مكة</span></button>
-  <button class="tile" onclick="showPage('garden')"><span class="emoji">🌸</span><b>حديقة سكينة</b><span>مساحة هادئة</span></button>
-  <button class="tile" onclick="showPage('history')"><span class="emoji">🏆</span><b>إنجازاتي</b><span>ملخص تقدمك</span></button>
+  <button class="tile" data-page="tasbih"><span class="emoji">📿</span><b>المسبحة</b><span class="muted">استغفار وتسبيح</span></button>
+  <button class="tile" data-page="adhkar"><span class="emoji">🌅</span><b>الأذكار</b><span class="muted">الصباح والمساء وغيرها</span></button>
+  <button class="tile" data-page="quran"><span class="emoji">📖</span><b>القرآن الكريم</b><span class="muted">السور والآيات والتلاوة</span></button>
+  <button class="tile" data-page="prayer"><span class="emoji">🕌</span><b>مواقيت الصلاة</b><span class="muted">حسب المدينة</span></button>
+  <button class="tile" data-page="hadith"><span class="emoji">📜</span><b>أحاديث نبوية</b><span class="muted">مختارات قصيرة</span></button>
+  <button class="tile" data-page="names"><span class="emoji">✨</span><b>أسماء الله الحسنى</b><span class="muted">الأسماء ومعانٍ موجزة</span></button>
+  <button class="tile" data-page="tree"><span class="emoji">🌳</span><b>شجرة السكينة</b><span class="muted">تابع إنجازاتك</span></button>
+  <button class="tile" data-page="challenge"><span class="emoji">🎯</span><b>تحدي اليوم</b><span class="muted">عمل بسيط كل يوم</span></button>
+  <button class="tile" data-page="qibla"><span class="emoji">🧭</span><b>اتجاه القبلة</b><span class="muted">احسب الاتجاه</span></button>
+  <button class="tile" data-page="garden"><span class="emoji">🌷</span><b>حديقة سكينة</b><span class="muted">مساحتك الطيبة</span></button>
+  <button class="tile" data-page="history"><span class="emoji">🏆</span><b>إنجازاتي</b><span class="muted">ملخص تقدمك</span></button>
  </div>
- <footer>اللهم اجعل هذا العمل نافعاً ومباركاً</footer>
+ <div class="card center"><b>﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</b><div class="muted">الرعد: 28</div></div>
 </section>
 
 <section id="tasbih" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>📿 المسبحة الإلكترونية</h2>
- <div class="card"><label for="dhikrChoice">اختر الذكر</label><select id="dhikrChoice" onchange="changeTasbih()" style="width:100%"><option>أستغفر الله</option><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>سبحان الله وبحمده</option></select>
- <div class="counter" id="tasbihCount">0</div><button class="circle" onclick="addTasbih()">＋</button><div class="row"><button class="action secondary" onclick="resetTasbih()">تصفير العداد</button><span class="muted">العدد محفوظ على جهازك</span></div></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>📿 المسبحة الإلكترونية</h2>
+ <div class="card center"><label for="dhikrChoice">اختر الذكر</label><select id="dhikrChoice"><option>أستغفر الله</option><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option></select>
+ <div class="counter" id="countDisplay">0</div><button id="countBtn" style="width:100%;padding:17px;font-size:19px">اضغط للتسبيح</button><div class="row" style="margin-top:10px"><button class="secondary" id="resetCount">تصفير العداد</button><button class="secondary" id="saveCount">حفظ الجلسة</button></div><p class="muted" id="tasbihNote">يُحفظ العداد على هذا الجهاز.</p></div>
 </section>
 
 <section id="adhkar" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🌅 الأذكار اليومية</h2><p class="sub">اختر القسم، وكرّر الذكر بالعدد الموضح.</p>
- <div class="row"><button class="smallbtn" onclick="renderAdhkar('morning')">الصباح</button><button class="smallbtn" onclick="renderAdhkar('evening')">المساء</button><button class="smallbtn" onclick="renderAdhkar('sleep')">النوم</button><button class="smallbtn" onclick="renderAdhkar('after')">بعد الصلاة</button></div>
- <div id="adhkarList" class="card"></div>
- <div class="notice">الأذكار المعروضة مختارات مختصرة. يُرجى مراجعة النصوص والأعداد من مصدر موثوق قبل اعتمادها للنشر.</div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🌅 الأذكار اليومية</h2>
+ <div class="card"><label>اختر مجموعة الأذكار</label><select id="adhkarType"><option value="morning">أذكار الصباح</option><option value="evening">أذكار المساء</option><option value="sleep">أذكار النوم</option><option value="after">بعد الصلاة</option></select><div id="adhkarList"></div></div>
 </section>
 
 <section id="quran" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>📖 القرآن الكريم</h2>
- <p class="sub">اختر سورة لعرض آياتها وتشغيل التلاوة.</p>
- <input id="surahSearch" type="search" placeholder="ابحث عن سورة..." oninput="filterSurahs()">
- <div id="surahList" class="card">جارٍ تحميل أسماء السور...</div>
- <div id="reader" class="card" style="display:none">
-  <div class="row"><h3 id="surahTitle">السورة</h3><button class="smallbtn" onclick="closeReader()">قائمة السور</button></div>
-  <label for="reciter">القارئ</label><select id="reciter" style="width:100%;margin:7px 0"><option value="ar.alafasy">مشاري العفاسي</option></select>
-  <audio id="quranAudio" controls preload="none" style="width:100%"></audio>
-  <div id="verses"></div>
-  <p class="muted">التلاوة تحتاج اتصالاً بالإنترنت. يتم جلب نص السورة والصوت من خدمة خارجية.</p>
- </div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>📖 القرآن الكريم</h2>
+ <div class="card"><label>اختر السورة</label><select id="surahSelect"><option value="">جارٍ تحميل السور...</option></select><div class="row"><button id="loadSurah">عرض السورة</button><button class="secondary" id="playSurah">تشغيل التلاوة</button></div><label>القارئ</label><select id="reciter"><option value="ar.alafasy">مشاري العفاسي</option><option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option><option value="ar.mahermuaiqly">ماهر المعيقلي</option><option value="ar.husary">محمود خليل الحصري</option></select><audio id="quranAudio" controls style="width:100%;margin-top:12px"></audio><p class="muted" id="quranStatus">يتطلب اتصالاً بالإنترنت لجلب النص والتلاوة.</p><div id="quranText"></div></div>
 </section>
 
 <section id="prayer" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🕌 مواقيت الصلاة</h2>
- <div class="card"><p class="muted">اكتب اسم المدينة أو اسمح بتحديد موقعك التقريبي من جهازك.</p><div class="row"><input id="city" placeholder="مثال: دمشق" style="flex:1"><button class="action" onclick="getPrayerByCity()">بحث</button></div><button class="action secondary" style="margin-top:9px" onclick="getPrayerByLocation()">استخدم موقعي</button><p id="prayerStatus" class="muted">لم يتم تحديد المدينة بعد.</p><div id="prayerTimes" class="prayer-grid"></div></div>
- <div class="notice">قد تختلف المواقيت عن تقويم بلدك بسبب طريقة الحساب؛ اعتمد تقويم الجهة الدينية المحلية عند الحاجة.</div>
-</section>
-
-<section id="names" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🍇 أسماء الله الحسنى</h2><p class="sub">اضغط على أي اسم ليظهر معناه</p>
- <div class="name-meaning" id="nameMeaning">اختر اسماً من العنقود لتتعرف على معناه.</div><div class="names-grid" id="namesGrid"></div>
- <div class="notice">هذه قائمة مشهورة متداولة للأسماء الحسنى، وقد اختلف العلماء في تعيين سرد الأسماء التسعة والتسعين وترتيبها.</div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🕌 مواقيت الصلاة</h2>
+ <div class="card"><label>اكتب اسم مدينتك</label><input id="cityInput" placeholder="مثال: دمشق"><div class="row"><button id="getPrayer">عرض المواقيت</button><button class="secondary" id="useLocation">استخدم موقعي</button></div><div id="prayerResult" class="muted">أدخل المدينة لعرض المواقيت.</div><p class="muted">المواقيت تقريبية وقد تختلف حسب طريقة الحساب والجهة المحلية.</p></div>
 </section>
 
 <section id="hadith" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>📜 أحاديث نبوية</h2><p class="sub">أحاديث مختارة من الصحيحين وصحيح مسلم.</p>
- <div class="card"><p>«مَن كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت»</p><div class="muted">رواه البخاري ومسلم</div></div>
- <div class="card"><p>«لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه»</p><div class="muted">رواه البخاري ومسلم</div></div>
- <div class="card"><p>«أحب الأعمال إلى الله أدومها وإن قل»</p><div class="muted">رواه البخاري ومسلم</div></div>
- <div class="card"><p>«مَن سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة»</p><div class="muted">رواه مسلم</div></div>
- <div class="card"><p>أن رجلًا قال للنبي ﷺ: أوصني. قال: «لا تغضب» فردد مرارًا، قال: «لا تغضب»</p><div class="muted">رواه البخاري</div></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>📜 أحاديث نبوية</h2>
+ <div id="hadithList"></div><p class="muted">هذه مختارات قصيرة مع نسبتها إلى مصادرها؛ يُرجى الرجوع للمصدر عند النقل أو النشر.</p>
+</section>
+
+<section id="names" class="page">
+ <button class="back" data-page="home">← الرئيسية</button><h2>✨ أسماء الله الحسنى</h2><p class="muted">اضغط على الاسم لقراءة معنى موجز. توجد اختلافات بين العلماء في حصر الأسماء وتعيين القائمة.</p><div id="namesList" class="name-cloud"></div><div class="card center" id="nameMeaning">اختر اسماً من الأسماء.</div>
 </section>
 
 <section id="tree" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🌳 شجرة الطمأنينة</h2>
- <div class="tree-wrap"><div id="treeEmoji" class="tree">🌱</div><h3 id="treeStage">شتلتك بدأت تنمو</h3><p class="muted">سجّل إنجازاتك الشخصية، والشجرة تذكير لطيف بالاستمرار وليست مقياساً للقبول أو الأجر.</p><div class="progress"><span id="treeProgress"></span></div><p id="treePoints">0 نقطة نمو</p></div>
- <div class="card"><h3>صلوات اليوم</h3><div id="prayerChecks"></div><h3 style="margin-top:15px">قراءة القرآن</h3><div class="row"><span>عدد الآيات التي قرأتها اليوم</span><input id="readVerses" type="number" min="0" max="1000" value="0" style="width:95px"></div><button class="action" style="margin-top:10px;width:100%" onclick="saveReading()">حفظ القراءة</button></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🌳 شجرة السكينة</h2>
+ <div class="card center"><div class="tree" id="treeEmoji">🌱</div><b id="treeLevel">بداية طيبة</b><p class="muted">سجّل ما أنجزته لتشجيع نفسك. هذا سجل شخصي وليس مقياساً للثواب أو قبول العمل.</p><div class="progress"><span id="treeProgress"></span></div><p id="treePoints">0 نقطة تشجيعية</p></div>
+ <div class="card"><h3>صلوات اليوم</h3><div id="prayerChecks"></div><h3 style="margin-top:15px">قراءة القرآن</h3><label>عدد الآيات التي قرأتها اليوم</label><input type="number" min="0" id="versesRead" placeholder="مثال: 10"><button id="saveVerses">حفظ القراءة</button></div>
 </section>
 
 <section id="challenge" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🎯 تحدّي اليوم</h2><p class="sub">اختر ما أنجزته اليوم. هذه تذكرة للتشجيع وليست حكماً على عبادتك.</p>
- <div class="card" id="challengeList"></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🎯 تحدي اليوم</h2>
+ <div class="card"><p id="challengeText" style="font-size:19px">اقرأ صفحة من القرآن الكريم.</p><label class="checkline"><input type="checkbox" id="challengeDone"> أنجزت تحدي اليوم</label><p class="muted">يتغير التحدي يومياً، ويمكنك إنجازه بالقدر الذي تستطيع.</p></div>
 </section>
 
 <section id="qibla" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🧭 اتجاه القبلة</h2>
- <div class="card"><p>احسب زاوية اتجاه القبلة من موقعك باتجاه الكعبة المشرفة.</p><button class="action" onclick="calcQibla()">تحديد اتجاه القبلة</button><h2 id="qiblaResult" style="text-align:center;color:var(--g);margin-top:20px">—</h2><p class="muted">هذه زاوية محسوبة من الشمال الحقيقي، وليست بوصلة حية. قد تحتاج إلى ضبط اتجاه الهاتف ومعايرة البوصلة.</p></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🧭 اتجاه القبلة</h2>
+ <div class="card center"><div style="font-size:65px">🕋</div><p id="qiblaResult">اضغط لحساب اتجاه القبلة من موقعك.</p><button id="calcQibla">تحديد الاتجاه</button><p class="muted">يعرض زاوية الاتجاه من الشمال، وليس بوصلة حية. قد تحتاج إلى تطبيق بوصلة موثوق لتوجيه الهاتف.</p></div>
 </section>
 
 <section id="garden" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🌸 حديقة سكينة</h2>
- <div class="tree-wrap"><div style="font-size:66px">🌼 🌿 🌷</div><h3>مساحة هادئة</h3><p class="muted">كلما سجلت تقدماً في شجرة الطمأنينة، تزهر حديقتك رمزياً.</p><div id="gardenPlants" style="font-size:34px">🌱</div></div>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🌷 حديقة سكينة</h2>
+ <div class="card center"><div style="font-size:48px" id="gardenFlowers">🌱</div><h3>ازرع أثراً طيباً</h3><p class="muted">كلما سجّلت ذكراً أو قراءة، أضف زهرة إلى حديقتك.</p><button id="addFlower">أضف زهرة 🌸</button><p id="flowerCount">0 زهرة</p></div>
 </section>
 
 <section id="history" class="page">
- <button class="back" onclick="showPage('home')">→ الرئيسية</button><h2>🏆 إنجازاتي</h2><div class="card"><div class="row"><span>عدد التسبيحات</span><b id="histTasbih">0</b></div><div class="row"><span>صلوات علّمت عليها</span><b id="histPrayers">0</b></div><div class="row"><span>آيات قرأتها وسجّلتها</span><b id="histVerses">0</b></div><div class="row"><span>نقاط نمو الشجرة</span><b id="histPoints">0</b></div></div><p class="muted">الأرقام للتنظيم الشخصي فقط، ولا تقيس الإخلاص أو مقدار الثواب.</p></section>
+ <button class="back" data-page="home">← الرئيسية</button><h2>🏆 إنجازاتي</h2>
+ <div class="card"><div class="row"><div><div class="big-number" id="totalDhikr">0</div><div class="muted center">تسبيحات محفوظة</div></div><div><div class="big-number" id="totalFlowers">0</div><div class="muted center">زهور الحديقة</div></div></div><hr style="border:0;border-top:1px solid var(--line)"><p id="historyDetails">ابدأ خطواتك الطيبة اليوم.</p><button class="secondary" id="clearHistory">مسح السجل المحلي</button></div>
+</section>
 </main>
 <nav class="bottom">
- <button class="on" onclick="showPage('home',this)"><strong>⌂</strong>الرئيسية</button>
- <button onclick="showPage('quran',this)"><strong>📖</strong>القرآن</button>
- <button onclick="showPage('adhkar',this)"><strong>🌅</strong>الأذكار</button>
- <button onclick="showPage('tree',this)"><strong>🌳</strong>الشجرة</button>
- <button onclick="showPage('prayer',this)"><strong>🕌</strong>الصلاة</button>
+ <button class="on" data-page="home">⌂<br>الرئيسية</button><button data-page="tasbih">📿<br>المسبحة</button><button data-page="adhkar">🌅<br>الأذكار</button><button data-page="quran">📖<br>القرآن</button><button data-page="prayer">🕌<br>الصلاة</button>
 </nav>
 <script>
-const $=id=>document.getElementById(id);
-function getNum(k){return Number(localStorage.getItem(k)||0)}
-function setNum(k,v){localStorage.setItem(k,String(v))}
-function $(id){return document.getElementById(id)}
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY='sakeenah_data_v1';
+function readData(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+let data=readData();
+function saveData(){localStorage.setItem(KEY,JSON.stringify(data))}
 function showPage(id,btn){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.remove('active');
-  });
-
-  const page = document.getElementById(id);
-  if(!page){
-    alert('القسم غير موجود: '+id);
-    return;
-  }
-
-  page.classList.add('active');
-
-  document.querySelectorAll('.bottom button').forEach(b=>{
-    b.classList.remove('on');
-  });
-
-  if(btn){
-    btn.classList.add('on');
-  }else{
-    const b=[...document.querySelectorAll('.bottom button')]
-      .find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
-    if(b)b.classList.add('on');
-  }
-
-  if(id==='tree')renderTree();
-  if(id==='history')renderHistory();
-
-  window.scrollTo(0,0);
- }
- 
-function addTasbih(){tasbih++;setNum('sk_tasbih',tasbih);$('tasbihCount').textContent=tasbih;setNum('sk_growth',getNum('sk_growth')+1)}
-function resetTasbih(){tasbih=0;setNum('sk_tasbih',0);$('tasbihCount').textContent=0}
-function changeTasbih(){/* العداد العام محفوظ لجميع الأذكار */}
-const adhkarData={
- morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100]],
- evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3],['سبحان الله وبحمده.',100]],
- sleep:[['باسمك اللهم أموت وأحيا.',1],['اللهم قني عذابك يوم تبعث عبادك.',3],['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',34]],
- after:[['أستغفر الله.',3],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1],['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',33]]
+ const target=$(id);
+ if(!target || !target.classList.contains('page')){alert('لم يتم العثور على هذا القسم.');return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ target.classList.add('active');
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='tree')renderTree();
+ if(id==='history')renderHistory();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page,b)});
+function addPoints(n){data.points=(data.points||0)+n;saveData();renderTree();renderHistory()}
+let count=Number(data.count||0);$('countDisplay').textContent=count;
+$('countBtn').addEventListener('click',()=>{count++;$('countDisplay').textContent=count;data.count=count;saveData()});
+$('resetCount').addEventListener('click',()=>{if(confirm('تصفير عداد الذكر؟')){count=0;$('countDisplay').textContent=0;data.count=0;saveData()}});
+$('saveCount').addEventListener('click',()=>{data.totalDhikr=(data.totalDhikr||0)+count;data.count=0;count=0;$('countDisplay').textContent=0;saveData();addPoints(1);$('tasbihNote').textContent='تم حفظ الجلسة على جهازك.'});
+const adhkar={
+ morning:[['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['سبحان الله وبحمده',100],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3]],
+ evening:[['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',1],['سبحان الله وبحمده',100],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.',3]],
+ sleep:[['باسمك اللهم أموت وأحيا.',1],['سبحان الله',33],['الحمد لله',33],['الله أكبر',34]],
+ after:[['أستغفر الله',3],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',1],['سبحان الله',33],['الحمد لله',33],['الله أكبر',34]]
 };
-let currentAdhkar='morning';
-function renderAdhkar(type){currentAdhkar=type;const box=$('adhkarList');box.innerHTML='';adhkarData[type].forEach((d,i)=>{const key='sk_dh_'+type+'_'+i;const count=getNum(key);const div=document.createElement('div');div.className='dhikr';const p=document.createElement('p');p.textContent=d[0];const meta=document.createElement('div');meta.className='row';const info=document.createElement('span');info.className='muted';info.textContent='المطلوب: '+d[1]+' | أنجزت: '+count;const btn=document.createElement('button');btn.className='smallbtn';btn.textContent='تسبيح +1';btn.onclick=()=>{const n=getNum(key)+1;setNum(key,n);info.textContent='المطلوب: '+d[1]+' | أنجزت: '+n;setNum('sk_growth',getNum('sk_growth')+1);renderTree()};meta.append(info,btn);div.append(p,meta);box.append(div)})}
-renderAdhkar('morning');
-const names=[
-['الله','الاسم الجامع لأسماء الله وصفاته، والمستحق وحده للعبادة.'],['الرحمن','واسع الرحمة، الذي عمّت رحمته خلقه.'],['الرحيم','كثير الرحمة بعباده.'],['الملك','المالك المتصرف في خلقه.'],['القدوس','المنزّه عن كل نقص.'],['السلام','المنزّه عن العيوب والنقائص.'],['المؤمن','الذي يهب الأمن ويصدق رسله.'],['المهيمن','الرقيب والحافظ والشهيد على خلقه.'],['العزيز','الغالب الذي لا يُغلب.'],['الجبار','العليّ العظيم، وجابر كسر عباده.'],['المتكبر','المتعالي عن صفات الخلق.'],['الخالق','الذي أوجد الخلق.'],['البارئ','الذي خلق الخلق وأوجدهم.'],['المصور','الذي صوّر المخلوقات كيف شاء.'],['الغفار','كثير المغفرة لمن تاب.'],['القهار','الذي قهر جميع خلقه.'],['الوهاب','كثير العطاء والهبات.'],['الرزاق','الذي يرزق جميع خلقه.'],['الفتاح','الذي يفتح أبواب الرحمة والخير.'],['العليم','الذي أحاط علمه بكل شيء.'],['القابض','الذي يقبض بحكمته.'],['الباسط','الذي يوسّع فضله ورزقه.'],['الخافض','الذي يخفض من شاء بحكمته.'],['الرافع','الذي يرفع من شاء بفضله.'],['المعز','الذي يمنح العزة لمن شاء.'],['المذل','الذي يذل من شاء بعدله.'],['السميع','الذي يسمع جميع الأصوات.'],['البصير','الذي يرى كل شيء.'],['الحكم','الذي يحكم بالحق.'],['العدل','المنزّه عن الظلم، الذي لا يظلم أحداً.'],['اللطيف','الرفيق بعباده، العالم بدقائق الأمور.'],['الخبير','العالم ببواطن الأمور.'],['الحليم','الذي لا يعجل بالعقوبة.'],['العظيم','ذو العظمة والكبرياء.'],['الغفور','الذي يستر الذنوب ويغفرها.'],['الشكور','الذي يثيب على العمل القليل الكثير.'],['العلي','الذي له العلو المطلق.'],['الكبير','العظيم الذي كل شيء دونه.'],['الحفيظ','الحافظ لكل شيء.'],['المقيت','المتولي إيصال الأقوات والأرزاق.'],['الحسيب','الكافي لعباده، والمحاسب لهم.'],['الجليل','العظيم ذو الجلال.'],['الكريم','كثير الخير والعطاء.'],['الرقيب','المطلع على أعمال عباده.'],['المجيب','الذي يجيب دعاء من دعاه.'],['الواسع','الذي وسع علمه ورحمته كل شيء.'],['الحكيم','الذي يضع الأشياء مواضعها.'],['الودود','المحب لعباده المؤمنين.'],['المجيد','العظيم واسع الكرم والشرف.'],['الباعث','الذي يبعث الخلق يوم القيامة.'],['الشهيد','الشاهد على كل شيء.'],['الحق','الثابت الذي لا شك فيه.'],['الوكيل','الكفيل بأرزاق عباده وأمورهم.'],['القوي','كامل القوة.'],['المتين','شديد القوة الذي لا يلحقه تعب.'],['الولي','ناصر المؤمنين ومتولي أمورهم.'],['الحميد','المستحق للحمد والثناء.'],['المحصي','الذي أحصى كل شيء عدداً.'],['المبدئ','الذي بدأ الخلق.'],['المعيد','الذي يعيد الخلق بعد الموت.'],['المحيي','الذي يهب الحياة.'],['المميت','الذي يقدّر الموت على خلقه.'],['الحي','الذي له الحياة الكاملة.'],['القيوم','القائم بنفسه، المقيم لشؤون خلقه.'],['الواجد','الغني الذي لا يعوزه شيء.'],['الماجد','الكامل في المجد والشرف.'],['الواحد','المتفرد الذي لا شريك له.'],['الصمد','السيد الكامل الذي يُقصد في الحوائج.'],['القادر','الذي لا يعجزه شيء.'],['المقتدر','تام القدرة.'],['المقدم','الذي يقدم من شاء بحكمته.'],['المؤخر','الذي يؤخر من شاء بحكمته.'],['الأول','الذي ليس قبله 
+function renderAdhkar(){const arr=adhkar[$('adhkarType').value];$('adhkarList').innerHTML='';arr.forEach((item,i)=>{const div=document.createElement('div');div.className='card';const p=document.createElement('p');p.textContent=item[0];const small=document.createElement('span');small.className='pill';small.textContent='العدد المستحب: '+item[1];const btn=document.createElement('button');btn.className='secondary';btn.textContent='تم الذكر ✓';btn.addEventListener('click',()=>{btn.textContent='جزاك الله خيراً ✓';btn.disabled=true;addPoints(1)});div.append(p,small,btn);$('adhkarList').append(div)})}
+$('adhkarType').addEventListener('change',renderAdhkar);renderAdhkar();
+const hadiths=[['من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت.','متفق عليه'],['لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه.','متفق عليه'],['أحب الأعمال إلى الله أدومها وإن قل.','متفق عليه'],['من سلك طريقاً يلتمس فيه علماً سهّل الله له به طريقاً إلى الجنة.','رواه مسلم'],['لا تغضب.','رواه البخاري']];
+hadiths.forEach(h=>{const d=document.createElement('div');d.className='card';const p=document.createElement('p');p.textContent='«'+h[0]+'»';const s=document.createElement('span');s.className='pill';s.textContent=h[1];d.append(p,s);$('hadithList').append(d)});
+const names=[['الله','المعبود بحق'],['الرحمن','واسع الرحمة'],['الرحيم','كثير الرحمة'],['الملك','مالك كل شيء'],['القدوس','المنزّه عن كل نقص'],['السلام','السالم من النقص'],['المؤمن','واهب الأمن'],['المهيمن','الرقيب الحافظ'],['العزيز','الغالب القوي'],['الجبار','العظيم القاهر'],['المتكبر','المتعالي عن صفات الخلق'],['الخالق','موجد الخلق'],['البارئ','الذي خلق بلا مثال سابق'],['المصور','معطي الصور'],['الغفار','كثير المغفرة'],['القهار','الغالب لكل شيء'],['الوهاب','كثير العطاء'],['الرزاق','المتكفل بالرزق'],['الفتاح','يفتح أبواب الخير'],['العليم','المحيط علماً بكل شيء'],['القابض','يقبض بحكمته'],['الباسط','يبسط فضله'],['الخافض','يخفض من يشاء بحكمته'],['الرافع','يرفع من يشاء'],['المعز','مانح العزة'],['المذل','يذل من يشاء بعدله'],['السميع','الذي يسمع كل شيء'],['البصير','الذي يرى كل شيء'],['الحكم','الحاكم بالحق'],['العدل','المنزّه عن الظلم'],['اللطيف','الرفيق بعباده'],['الخبير','العالم بدقائق الأمور'],['الحليم','لا يعجل بالعقوبة'],['العظيم','ذو العظمة'],['الغفور','واسع المغفرة'],['الشكور','يجزي على القليل بالكثير'],['العلي','المتعالي'],['الكبير','الأعظم من كل شيء'],['الحفيظ','الحافظ لكل شيء'],['المقيت','الموصل للأقوات'],['الحسيب','الكافي لعباده'],['الجليل','ذو الجلال'],['الكريم','كثير الخير والعطاء'],['الرقيب','المطّلع على عباده'],['المجيب','مجيب الدعاء'],['الواسع','واسع الفضل والرحمة'],['الحكيم','يضع الأمور مواضعها'],['الودود','المحب لعباده الصالحين'],['المجيد','العظيم كثير المجد'],['الباعث','يبعث الخلق'],['الشهيد','الشاهد على كل شيء'],['الحق','الثابت الذي لا شك فيه'],['الوكيل','الكفيل بأمور عباده'],['القوي','كامل القوة'],['المتين','شديد القوة'],['الولي','ناصر المؤمنين'],['الحميد','المستحق للحمد'],['المحصي','العالم بعدد الأشياء'],['المبدئ','يبدأ الخلق'],['المعيد','يعيد الخلق'],['المحيي','واهب الحياة'],['المميت','مقدر الموت'],['الحي','كامل الحياة'],['القيوم','القائم بنفسه ومدبر خلقه'],['الواجد','الغني الذي لا يعوزه شيء'],['الماجد','كثير المجد والكرم'],['الواحد','المتفرد'],['الصمد','المقصود في الحوائج'],['القادر','كامل القدرة'],['المقتدر','تام القدرة'],['المقدم','يقدم من يشاء'],['المؤخر','يؤخر من يشاء'],['الأول','ليس قبله شيء'],['الآخر','ليس بعده شيء'],['الظاهر','العالي فوق خلقه'],['الباطن','المحيط بكل شيء علماً'],['الوالي','مالك تدبير الأمور'],['المتعالي','المتنزه عن النقائص'],['البر','كثير الإحسان'],['التواب','يقبل التوبة'],['المنتقم','يعاقب بالعدل'],['العفو','يمحو الذنوب'],['الرؤوف','شديد الرحمة'],['مالك الملك','مالك الملك كله'],['ذو الجلال والإكرام','صاحب العظمة والكرم'],['المقسط','العادل'],['الجامع','يجمع الخلق ليوم الحساب'],['الغني','المستغني عن الخلق'],['المغني','يغني من يشاء'],['المانع','يمنع بحكمته'],['الضار','لا يقع ضر إلا بإذنه'],['النافع','يوصل النفع بفضله'],['النور','هادي أهل السماوات والأرض'],['الهادي','يهدي إلى الحق'],['البديع','مبدع الخلق'],['الباقي','الدائم'],['الوارث','الباقي بعد فناء الخلق'],['الرشيد','المرشد إلى الصواب'],['الصبور','لا يعجل بالعقوبة']];
+names.forEach(n=>{const b=document.createElement('button');b.className='name-chip';b.textContent=n[0];b.addEventListener('click',()=>{$('nameMeaning').textContent=n[0]+' : '+n[1]});$('namesList').append(b)});
+async function loadSurahs(){try{const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();if(j.code!==200)throw Error();$('surahSelect').innerHTML='';j.data.forEach(s=>{const o=document.createElement('option');o.value=s.number;o.textContent=s.number+'. '+s.name+' — '+s.englishName;$('surahSelect').append(o)});$('quranStatus').textContent='اختر سورة ثم اضغط عرض السورة.'}catch(e){$('quranStatus').textContent='تعذر تحميل السور. تأكد من الإنترنت ثم أعد تحميل الصفحة.'}}
+loadSurahs();
+let currentAudioUrl='';
+$('loadSurah').addEventListener('click',async()=>{const n=$('surahSelect').value;if(!n)return;$('quranStatus').textContent='جارٍ تحميل الآيات...';$('quranText').textContent='';try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani');const j=await r.json();if(j.code!==200)throw Error();j.data.ayahs.forEach(a=>{const d=document.createElement('div');d.className='verse';d.textContent=a.text+' ۞ '+a.numberInSurah;d.addEventListener('click',()=>{document.querySelectorAll('.verse').forEach(x=>x.classList.remove('selected'));d.classList.add('selected')});$('quranText').append(d)});$('quranStatus').textContent='تم عرض السورة. اضغط تشغيل لسماع التلاوة.';addPoints(1)}catch(e){$('quranStatus').textContent='لم نتمكن من جلب السورة. جرّب مجدداً.'}});
+$('playSurah').addEventListener('click',()=>{const n=$('surahSelect').value;if(!n)return;const reader=$('reciter').value;$('quranAudio').src='https://cdn.islamic.network/quran/audio-surah/128/'+reader+'/'+n+'.mp3';$('quranAudio').play().catch(()=>{$('quranStatus').textContent='تعذر تشغيل الصوت؛ تحقق من اتصال الإنترنت.'})});
+async function prayerByCity(city){$('pra
