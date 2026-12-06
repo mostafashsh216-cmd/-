@@ -683,7 +683,44 @@ async function qOpen(number, ayah) {
       'تعذر تحميل الآيات. حاول مرة أخرى.';
   }
 }
+async function qChangePage(change) {
+  qPage += change;
 
+  if (qPage < 1) qPage = 1;
+  if (qPage > 604) qPage = 604;
+
+  document.getElementById('qPageLabel').textContent =
+    'صفحة ' + qPage + ' من 604';
+
+  const area = document.getElementById('qVerses');
+  area.textContent = 'جارٍ تحميل الصفحة...';
+
+  try {
+    const r = await fetch(
+      'https://api.alquran.cloud/v1/page/' +
+      qPage + '/quran-uthmani'
+    );
+
+    const d = await r.json();
+    if (d.code !== 200) throw new Error();
+
+    area.innerHTML = '';
+
+    d.data.ayahs.forEach(a => {
+      const span = document.createElement('span');
+      span.textContent = a.text + ' ۞ ';
+      span.style.cursor = 'pointer';
+      span.onclick = () => {
+        qCurrent = a.surah.number;
+        qSaveAyah(a.numberInSurah);
+      };
+      area.appendChild(span);
+    });
+
+  } catch(e) {
+    area.textContent = 'تعذر تحميل الصفحة. حاول مجدداً.';
+  }
+}
 function qSaveAyah(ayah) {
   localStorage.setItem(qSavedKey, JSON.stringify({
     surah:qCurrent,
