@@ -810,5 +810,83 @@ function showPage(id){
 }
 renderCount();
 </script>
+ 
+<section id="tree" class="page">
+  <button class="back" onclick="showPage('home')">→ الرئيسية</button>
+  <h1>🌳 شجرة السكينة</h1>
+  <p class="sub">كل خطوة طيبة تسقي شجرتك 🌿</p>
+
+  <div class="card" style="text-align:center">
+    <div id="treeEmoji" style="font-size:100px">🌱</div>
+    <h2 id="treeStage">بداية جميلة</h2>
+    <p>نقاط السكينة: <strong id="treePoints">0</strong></p>
+    <p>كل إنجاز صغير يستحق التقدير ❤️</p>
+  </div>
+
+  <div class="card">
+    <h2>🕌 صلواتي اليوم</h2>
+    <div id="prayerChecks">
+      <label><input type="checkbox" data-prayer="الفجر"> الفجر</label><br>
+      <label><input type="checkbox" data-prayer="الظهر"> الظهر</label><br>
+      <label><input type="checkbox" data-prayer="العصر"> العصر</label><br>
+      <label><input type="checkbox" data-prayer="المغرب"> المغرب</label><br>
+      <label><input type="checkbox" data-prayer="العشاء"> العشاء</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📖 قرأت القرآن اليوم؟</h2>
+    <label><input type="checkbox" id="treeQuran"> نعم، قرأت القرآن</label>
+  </div>
+</section>
+
+<script>
+(function(){
+  const key = 'sakeenah_tree_v1';
+  const today = new Date().toLocaleDateString('en-CA');
+  let data = JSON.parse(localStorage.getItem(key) || '{}');
+
+  if(data.date !== today){
+    data = {date:today, prayers:[], quran:false};
+  }
+
+  const boxes = document.querySelectorAll('#prayerChecks input');
+  boxes.forEach(box => {
+    box.checked = data.prayers.includes(box.dataset.prayer);
+    box.addEventListener('change', () => {
+      data.prayers = [...boxes]
+        .filter(b => b.checked)
+        .map(b => b.dataset.prayer);
+      save();
+    });
+  });
+
+  const quran = document.getElementById('treeQuran');
+  quran.checked = !!data.quran;
+  quran.addEventListener('change', () => {
+    data.quran = quran.checked;
+    save();
+  });
+
+  function save(){
+    localStorage.setItem(key, JSON.stringify(data));
+    render();
+  }
+
+  function render(){
+    const points = data.prayers.length + (data.quran ? 1 : 0);
+    document.getElementById('treePoints').textContent = points;
+    document.getElementById('treeEmoji').textContent =
+      points >= 5 ? '🌳' : points >= 3 ? '🌿' : points >= 1 ? '🌱' : '🌰';
+    document.getElementById('treeStage').textContent =
+      points >= 5 ? 'شجرتك مزدهرة' :
+      points >= 3 ? 'شجرتك تنمو' :
+      points >= 1 ? 'بدأت تنمو' : 'بداية جميلة';
+  }
+
+  render();
+})();
+</script>
+ 
 </body>
 </html>
