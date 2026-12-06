@@ -322,6 +322,61 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
    <div class="row-actions"><button class="action" onclick="increment()">استغفر الله</button><button class="action secondary" onclick="resetCount()">تصفير</button></div>
    <p class="small">يُحفظ العدد على هذا الجهاز في هذا المتصفح.</p>
   </div>
+  
+  <div class="card">
+    <h2>📿 أذكار التسبيح</h2>
+    <p class="sub">اختر الذكر وابدأ بالتسبيح</p>
+    <div id="extraTasbih"></div>
+  </div>
+
+  <script>
+  (function(){
+    const items = [
+      'سبحان الله',
+      'الحمد لله',
+      'الله أكبر',
+      'لا إله إلا الله',
+      'اللهم صلِّ على محمد'
+    ];
+
+    const key = 'sakeenah_extra_tasbih';
+    let counts = JSON.parse(localStorage.getItem(key) || '{}');
+    const area = document.getElementById('extraTasbih');
+
+    items.forEach((name, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h3>${name}</h3>
+        <div style="font-size:30px;text-align:center" id="extraCount${index}">${counts[index] || 0}</div>
+        <div class="row-actions">
+          <button class="action" type="button">تسبيح</button>
+          <button class="action secondary" type="button">تصفير</button>
+        </div>
+      `;
+
+      const buttons = card.querySelectorAll('button');
+
+      buttons[0].onclick = () => {
+        counts[index] = (counts[index] || 0) + 1;
+        save();
+      };
+
+      buttons[1].onclick = () => {
+        counts[index] = 0;
+        save();
+      };
+
+      function save(){
+        localStorage.setItem(key, JSON.stringify(counts));
+        card.querySelector('div[style]').textContent = counts[index];
+      }
+
+      area.appendChild(card);
+    });
+  })();
+  </script>
+  
  </section>
 
 
