@@ -506,38 +506,33 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
 </section>
  
 
- 
 <section id="quran" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
-
-  <h1 class="section-title">📖 القرآن الكريم</h1>
-  <p class="sub">المصحف الشريف — 114 سورة</p>
+  <h1 class="section-title">📖 المصحف الشريف</h1>
+  <p class="sub">القرآن الكريم كاملاً — 114 سورة</p>
 
   <div class="card">
     <input id="qSearch" placeholder="🔍 ابحث عن سورة..." oninput="qFilter()">
-    <p id="qStatus">جارٍ تحميل السور...</p>
+    <p id="qStatus">جارٍ تحميل فهرس القرآن...</p>
     <div id="qList"></div>
   </div>
 
   <div class="card" id="qReader" hidden>
-    <h2 id="qTitle">السورة</h2>
+    <h2 id="qTitle"></h2>
     <p id="qInfo" class="sub"></p>
 
-    <label>🎧 اختر القارئ</label>
-    <select id="qReciter" onchange="qLoadAudio()">
-      <option value="ar.alafasy">مشاري العفاسي</option>
-      <option value="ar.abdulsamad">عبد الباسط عبد الصمد</option>
-      <option value="ar.husary">محمود خليل الحصري</option>
-      <option value="ar.minshawi">محمد صديق المنشاوي</option>
+    <label>🎙️ اختر القارئ</label>
+    <select id="qReciter" onchange="qChangeReciter()">
+      <option value="muhammad-luhaidan">الشيخ محمد اللحيدان</option>
+      <option value="yasser-dosari">الشيخ ياسر الدوسري</option>
     </select>
 
-    <div style="text-align:center;margin:15px">
-      <button class="action" onclick="qPlay()">▶ تشغيل التلاوة</button>
-      <button class="action secondary" onclick="qPause()">⏸ إيقاف</button>
+    <div style="margin:15px 0">
+      <audio id="qAudio" controls style="width:100%"></audio>
+      <p id="qAudioStatus" class="sub">اختر السورة ثم اضغط تشغيل</p>
     </div>
 
-    <p id="qAudioStatus" class="sub"></p>
-    <div id="qVerses" style="font-size:23px;line-height:2.3;text-align:center"></div>
+    <div id="qVerses" style="font-size:24px;line-height:2.4;text-align:center"></div>
 
     <button class="action" onclick="qComplete()">✓ أنهيت قراءة السورة</button>
     <p id="qCompleteStatus" class="sub"></p>
@@ -558,25 +553,30 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
 <script>
 let qSurahs = [];
 let qCurrent = 0;
-let qAudioList = [];
-let qAudioIndex = 0;
-let qPlayer = new Audio();
 
 const qSavedKey = 'sakeenah_quran_saved';
 const qDoneKey = 'sakeenah_quran_done';
+
+function qAudioUrl() {
+  const reciter = document.getElementById('qReciter').value;
+  const number = String(qCurrent).padStart(3, '0');
+  return 'https://cdn.mp3quran.net/audio/' +
+    reciter + '/r1/' + number + '.mp3';
+}
 
 async function qInit() {
   try {
     const r = await fetch('https://api.alquran.cloud/v1/surah');
     const d = await r.json();
     if (d.code !== 200) throw new Error();
+
     qSurahs = d.data;
     qFilter();
     qRenderProgress();
     qRenderSaved();
   } catch(e) {
     document.getElementById('qStatus').textContent =
-      'تعذر تحميل السور. تحقق من اتصال الإنترنت وحاول مجدداً.';
+      'تعذر تحميل السور. تحقق من الإنترنت وحاول مجدداً.';
   }
 }
 
@@ -592,39 +592,49 @@ function qFilter() {
   );
 
   document.getElementById('qStatus').textContent =
-    'عدد السور: ' + results.length;
+    'السور المتاحة: ' + results.length + ' من 114';
 
   results.forEach(s => {
     const b = document.createElement('button');
     b.className = 'action';
     b.style.cssText = 'width:100%;margin:5px 0';
-    b.textContent = s.number + ' - ' + s.name;
+    b.textContent = s.number + ' - ' + s.name +
+      ' (' + s.numberOfAyahs + ' آية)';
     b.onclick = () => qOpen(s.number);
     list.appendChild(b);
   });
 }
 
-async function qOpen(number, ayahNumber) {
+async function qOpen(number, ayah) {
   qCurrent = number;
   const reader = document.getElementById('qReader');
   reader.hidden = false;
+
   document.getElementById('qTitle').textContent =
     qSurahs[number - 1].name;
   document.getElementById('qInfo').textContent = 'جارٍ تحميل الآيات...';
-  document.getElementById('qVerses').textContent = '';
-  document.getElementById('qAudioStatus').textContent = '';
+  document.getElementById('qVerses').innerHTML = '';
+  document.getElementById('qCompleteStatus').textContent = '';
+
+  const audio = document.getElementById('qAudio');
+  audio.pause();
+  audio.src = qAudioUrl();
+  audio.load();
+
+  document.getElementById('qAudioStatus').textContent =
+    'التلاوة جاهزة للتشغيل';
 
   localStorage.setItem(qSavedKey, JSON.stringify({
     surah: number,
-    ayah: ayahNumber || 1
+    ayah: ayah || 1
   }));
   qRenderSaved();
-
   reader.scrollIntoView({behavior:'smooth'});
 
   try {
     const r = await fetch(
-      'https://api.alquran.cloud/v1/surah/' + number + '/quran-uthmani'
+      'https://api.alquran.cloud/v1/surah/' +
+      number + '/quran-uthmani'
     );
     const d = await r.json();
     if (d.code !== 200) throw new Error();
@@ -633,8 +643,8 @@ async function qOpen(number, ayahNumber) {
     d.data.ayahs.forEach(a => {
       const span = document.createElement('span');
       span.textContent = a.text + ' ۞ ';
-      span.id = 'qAyah' + a.numberInSurah;
       span.style.cursor = 'pointer';
+      span.id = 'qAyah' + a.numberInSurah;
       span.onclick = () => qSaveAyah(a.numberInSurah);
       area.appendChild(span);
     });
@@ -643,8 +653,8 @@ async function qOpen(number, ayahNumber) {
       'عدد الآيات: ' + d.data.numberOfAyahs +
       ' — اضغط على الآية لحفظ موضعك';
 
-    if (ayahNumber) {
-      document.getElementById('qAyah' + ayahNumber)
+    if (ayah) {
+      document.getElementById('qAyah' + ayah)
         ?.scrollIntoView({behavior:'smooth',block:'center'});
     }
   } catch(e) {
@@ -655,17 +665,29 @@ async function qOpen(number, ayahNumber) {
 
 function qSaveAyah(ayah) {
   localStorage.setItem(qSavedKey, JSON.stringify({
-    surah:qCurrent, ayah:ayah
+    surah:qCurrent,
+    ayah:ayah
   }));
   qRenderSaved();
   document.getElementById('qAudioStatus').textContent =
     'تم حفظ موضع القراءة ❤️';
 }
 
+function qChangeReciter() {
+  if (!qCurrent) return;
+  const audio = document.getElementById('qAudio');
+  audio.pause();
+  audio.src = qAudioUrl();
+  audio.load();
+  document.getElementById('qAudioStatus').textContent =
+    'تم تغيير القارئ. اضغط تشغيل.';
+}
+
 function qRenderSaved() {
   const saved = JSON.parse(localStorage.getItem(qSavedKey) || 'null');
   document.getElementById('qSaved').textContent = saved
-    ? 'سورة ' + qSurahs[saved.surah - 1]?.name + ' — الآية ' + saved.ayah
+    ? 'سورة ' + qSurahs[saved.surah - 1]?.name +
+      ' — الآية ' + saved.ayah
     : 'لم تحفظ موضع قراءة بعد';
 }
 
@@ -674,58 +696,8 @@ function qResume() {
   if (saved) qOpen(saved.surah, saved.ayah);
 }
 
-async function qLoadAudio() {
-  qPause();
-  if (!qCurrent) return;
-
-  document.getElementById('qAudioStatus').textContent =
-    'جارٍ تجهيز التلاوة...';
-
-  try {
-    const reciter = document.getElementById('qReciter').value;
-    const r = await fetch(
-      'https://api.alquran.cloud/v1/surah/' + qCurrent + '/' + reciter
-    );
-    const d = await r.json();
-    if (d.code !== 200) throw new Error();
-
-    qAudioList = d.data.ayahs.map(a => a.audio);
-    qAudioIndex = 0;
-    document.getElementById('qAudioStatus').textContent =
-      'التلاوة جاهزة';
-  } catch(e) {
-    document.getElementById('qAudioStatus').textContent =
-      'تعذر تجهيز التلاوة حالياً';
-  }
-}
-
-async function qPlay() {
-  if (!qAudioList.length) await qLoadAudio();
-  if (!qAudioList.length) return;
-
-  qPlayer.src = qAudioList[qAudioIndex];
-  qPlayer.play().catch(() => {
-    document.getElementById('qAudioStatus').textContent =
-      'اضغط تشغيل مرة أخرى';
-  });
-
-  qPlayer.onended = () => {
-    qAudioIndex++;
-    if (qAudioIndex < qAudioList.length) {
-      qPlayer.src = qAudioList[qAudioIndex];
-      qPlayer.play();
-    } else {
-      document.getElementById('qAudioStatus').textContent =
-        'انتهت تلاوة السورة';
-    }
-  };
-}
-
-function qPause() {
-  qPlayer.pause();
-}
-
 function qComplete() {
+  if (!qCurrent) return;
   const done = JSON.parse(localStorage.getItem(qDoneKey) || '[]');
   if (!done.includes(qCurrent)) done.push(qCurrent);
   localStorage.setItem(qDoneKey, JSON.stringify(done));
@@ -741,7 +713,9 @@ function qRenderProgress() {
 }
 
 qInit();
-</script>
+</script> 
+  try {
+    
  
 
 
