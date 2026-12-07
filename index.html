@@ -607,6 +607,26 @@ window.addEventListener(
   </div>
 
   <script>
+   (function(){
+  const now = new Date();
+  const today = now.getFullYear() + '-' +
+    (now.getMonth() + 1) + '-' + now.getDate();
+
+  const lastDay = localStorage.getItem('sakeenah_adhkar_day');
+
+  if(lastDay !== today){
+    [
+      'morning1','morning2','morning3',
+      'evening1','evening2','evening3',
+      'sleep1','sleep2',
+      'prayer1','prayer2','prayer3'
+    ].forEach(function(id){
+      localStorage.removeItem('sakeenah_' + id);
+    });
+
+    localStorage.setItem('sakeenah_adhkar_day', today);
+  }
+})();
     function sakeenahTap(id, total) {
       let key = 'sakeenah_' + id;
       let count = Number(localStorage.getItem(key) || 0);
