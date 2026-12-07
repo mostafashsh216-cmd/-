@@ -633,6 +633,30 @@ window.addEventListener(
       if (count < total) count++;
       localStorage.setItem(key, count);
       document.getElementById('count-' + id).textContent = count;
+     if(id.startsWith('morning')){
+  const morningComplete = [
+    ['morning1',1],
+    ['morning2',3],
+    ['morning3',3]
+  ].every(function(item){
+    return Number(localStorage.getItem('sakeenah_' + item[0]) || 0) >= item[1];
+  });
+
+  const today = new Date().toLocaleDateString();
+  const rewardDay = localStorage.getItem('sakeenah_morning_reward_day');
+
+  if(morningComplete && rewardDay !== today){
+    let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+    points += 15;
+
+    localStorage.setItem('sakeenah_achievement_points', String(points));
+    localStorage.setItem('sakeenah_morning_reward_day', today);
+
+    if(document.getElementById('achievements').classList.contains('active')){
+      renderAchievements();
+    }
+  }
+     }
     }
 
     function sakeenahReset(id) {
