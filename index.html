@@ -1233,53 +1233,6 @@ renderCount();
   </div>
 </section>
  
-<script>
-(function(){
-  const key = 'sakeenah_tree_v1';
-  const today = new Date().toLocaleDateString('en-CA');
-  let data = JSON.parse(localStorage.getItem(key) || '{}');
 
-  if(data.date !== today){
-    data = {date:today, prayers:[], quran:false};
-  }
-
-  const boxes = document.querySelectorAll('#prayerChecks input');
-  boxes.forEach(box => {
-    box.checked = data.prayers.includes(box.dataset.prayer);
-    box.addEventListener('change', () => {
-      data.prayers = [...boxes]
-        .filter(b => b.checked)
-        .map(b => b.dataset.prayer);
-      save();
-    });
-  });
-
-  const quran = document.getElementById('treeQuran');
-  quran.checked = !!data.quran;
-  quran.addEventListener('change', () => {
-    data.quran = quran.checked;
-    save();
-  });
-
-  function save(){
-    localStorage.setItem(key, JSON.stringify(data));
-    render();
-  }
-
-  function render(){
-    const points = data.prayers.length + (data.quran ? 1 : 0);
-    document.getElementById('treePoints').textContent = points;
-    document.getElementById('treeEmoji').textContent =
-      points >= 5 ? '🌳' : points >= 3 ? '🌿' : points >= 1 ? '🌱' : '🌰';
-    document.getElementById('treeStage').textContent =
-      points >= 5 ? 'شجرتك مزدهرة' :
-      points >= 3 ? 'شجرتك تنمو' :
-      points >= 1 ? 'بدأت تنمو' : 'بداية جميلة';
-  }
-
-  render();
-})();
-</script>
- 
 </body>
 </html>
