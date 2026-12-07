@@ -80,7 +80,72 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
   <div class="card"><b style="color:var(--green)">🌱 تذكير اليوم</b><p class="sub">القليل الدائم خير من الكثير المنقطع. خذ لحظة هادئة للذكر.</p></div>
  </section>
 
-<section id="hadith" class="page">
+<section id="qibla" class="page">
+  <button class="back" onclick="showPage('home')">→ الرئيسية</button>
+
+  <h1 class="section-title">🧭 بوصلة القبلة</h1>
+  <p class="sub">اعرف اتجاه الكعبة المشرفة من موقعك</p>
+
+  <div class="card" style="text-align:center">
+    <div id="qiblaStatus">اضغط الزر لتحديد اتجاه القبلة</div>
+
+    <div style="width:220px;height:220px;border:8px solid #176b45;border-radius:50%;margin:25px auto;display:flex;align-items:center;justify-content:center;position:relative;background:#eaf5ed">
+      <div style="position:absolute;top:8px;font-weight:bold;color:#176b45">شمال</div>
+      <div id="qiblaArrow" style="font-size:75px;color:#176b45;transform:rotate(0deg)">⬆️</div>
+      <div style="position:absolute;bottom:8px;font-weight:bold">🕋 القبلة</div>
+    </div>
+
+    <h2 id="qiblaDegree">--°</h2>
+    <p class="small">زاوية اتجاه القبلة من الشمال</p>
+
+    <button class="action" onclick="sakeenahFindQibla()">
+      تحديد اتجاه القبلة
+    </button>
+  </div>
+
+  <div class="note">
+    اسمح للموقع بالوصول إلى موقعك. للحصول على اتجاه دقيق، ضع الهاتف بشكل أفقي وابتعد عن الأجسام المعدنية.
+  </div>
+</section>
+
+<script>
+function sakeenahFindQibla() {
+  const status = document.getElementById('qiblaStatus');
+  status.textContent = 'جارٍ تحديد موقعك...';
+
+  if (!navigator.geolocation) {
+    status.textContent = 'المتصفح لا يدعم تحديد الموقع.';
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(function(position) {
+    const lat1 = position.coords.latitude * Math.PI / 180;
+    const lon1 = position.coords.longitude * Math.PI / 180;
+
+    const kaabaLat = 21.4225 * Math.PI / 180;
+    const kaabaLon = 39.8262 * Math.PI / 180;
+
+    const dLon = kaabaLon - lon1;
+
+    const y = Math.sin(dLon) * Math.cos(kaabaLat);
+    const x = Math.cos(lat1) * Math.sin(kaabaLat) -
+      Math.sin(lat1) * Math.cos(kaabaLat) * Math.cos(dLon);
+
+    const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+
+    document.getElementById('qiblaDegree').textContent =
+      bearing.toFixed(1) + '°';
+
+    document.getElementById('qiblaArrow').style.transform =
+      'rotate(' + bearing + 'deg)';
+
+    status.textContent = 'تم حساب اتجاه القبلة من موقعك بنجاح.';
+  }, function() {
+    status.textContent = 'تعذر تحديد موقعك. تحقق من إذن الموقع وحاول مجدداً.';
+  }, { enableHighAccuracy: true, timeout: 15000 });
+}
+</script>
+ <section id="hadith" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
   <h1>📜 أحاديث نبوية</h1>
   <p class="sub">من هدي النبي محمد ﷺ</p>
