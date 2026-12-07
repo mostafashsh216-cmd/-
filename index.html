@@ -639,7 +639,13 @@ function qChangeFont(change) {
 
   localStorage.setItem('sakeenah_quran_font', qFontSize);
  }
- function qBackToList() {
+function qBackToList() {
+  document.getElementById('qReader').style.display = 'none';
+  document.getElementById('qIndex').style.display = 'block';
+
+  document.getElementById('qIndex')
+    .scrollIntoView({behavior:'smooth'});
+} 
   document.getElementById('qReader').hidden = true;
   document.getElementById('qIndex').hidden = false;
 
