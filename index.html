@@ -1825,12 +1825,17 @@ function hadithOpen(number) {
 
 function hadithBack() {
   document.getElementById('hadithDetail').hidden = true;
+
   document.querySelectorAll('#hadith > .card').forEach(card => {
-    card.hidden = false;
+    if (card.id !== 'hadithDetail') {
+      card.hidden = false;
+    }
   });
+
   document.querySelector('#hadith > h1').hidden = false;
   document.querySelector('#hadith > .sub').hidden = false;
   document.querySelector('#hadith > .back').hidden = false;
+
   window.scrollTo(0, 0);
 }
 
