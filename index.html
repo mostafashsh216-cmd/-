@@ -163,6 +163,86 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
   color:#705b25;
   border:1px solid #d5b45b;
 }
+ /* الهوية الاحترافية لقسم الأذكار */
+#adhkar{
+  background:linear-gradient(180deg,#f8f5e9,#edf5ed);
+  padding:14px;
+  border-radius:24px;
+}
+
+/* عنوان القسم */
+#adhkar > .section-title{
+  color:#105337;
+  font-size:25px;
+  font-weight:800;
+  text-align:center;
+  margin:20px 0;
+}
+
+/* أزرار الأقسام */
+#adhkar > div:first-of-type{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px !important;
+}
+
+#adhkar > div:first-of-type button{
+  background:linear-gradient(145deg,#176b45,#105337);
+  color:#fff;
+  border:1px solid #d5b45b;
+  border-radius:16px;
+  padding:14px 8px;
+  font-size:15px;
+  font-weight:700;
+  box-shadow:0 4px 12px #10533718;
+}
+
+/* بطاقات الأذكار */
+#adhkar .card{
+  background:linear-gradient(145deg,#fffdf7,#f5f0df);
+  border:1px solid #e3d5a9;
+  border-radius:20px;
+  padding:20px 16px;
+  margin:14px 0;
+  box-shadow:0 5px 16px #10533712;
+}
+
+/* نص الذكر */
+#adhkar .dhikr{
+  color:#174d35;
+  font-size:20px;
+  line-height:2.1;
+  text-align:center;
+  font-weight:700;
+  padding:10px 4px;
+}
+
+/* عدد التكرارات */
+#adhkar .card p{
+  color:#8a7540;
+  text-align:center;
+  font-size:14px;
+  margin:10px 0 16px;
+}
+
+/* أزرار العدادات */
+#adhkar .card button{
+  border-radius:13px;
+  padding:11px 15px;
+  margin:4px;
+  font-weight:700;
+  border:1px solid #d5b45b;
+}
+
+#adhkar .card button.secondary{
+  background:#176b45;
+  color:#fff;
+}
+
+#adhkar .card button.secondary:last-child{
+  background:#f2e8c8;
+  color:#705b25;
+}
 </style>
 </head>
 <body>
