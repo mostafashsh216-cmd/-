@@ -639,6 +639,13 @@ function qChangeFont(change) {
 
   localStorage.setItem('sakeenah_quran_font', qFontSize);
  }
+ function qBackToList() {
+  document.getElementById('qReader').hidden = true;
+  document.getElementById('qIndex').hidden = false;
+
+  document.getElementById('qIndex')
+    .scrollIntoView({behavior:'smooth'});
+ }
 async function qOpen(number, ayah) {
   qCurrent = number;
   const reader = document.getElementById('qReader');
