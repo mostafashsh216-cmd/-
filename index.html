@@ -1846,6 +1846,17 @@ function hadithNext() {
 function hadithPrevious() {
   hadithOpen(currentHadith === 1 ? 25 : currentHadith - 1);
  }
+ document.querySelectorAll('#hadith > .card').forEach(card => {
+  const heading = card.querySelector('h3');
+  if (!heading) return;
+
+  const match = heading.textContent.trim().match(/^(\d+)\./);
+  if (!match) return;
+
+  const number = Number(match[1]);
+  card.style.cursor = 'pointer';
+  card.onclick = () => hadithOpen(number);
+});
  
 const achievementLevels = [
   {points:0, name:'مبتدئ', badge:'🌱'},
