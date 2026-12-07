@@ -628,63 +628,51 @@ window.addEventListener(
   }
 })();
     function sakeenahTap(id, total) {
-      let key = 'sakeenah_' + id;
-      let count = Number(localStorage.getItem(key) || 0);
-      if (count < total) count++;
-      localStorage.setItem(key, count);
-      document.getElementById('count-' + id).textContent = count;
-     if(id.startsWith('morning')){
-  const morningComplete = [
-    ['morning1',1],
-    ['morning2',3],
-    ['morning3',3]
-  ].every(function(item){
-    return Number(localStorage.getItem('sakeenah_' + item[0]) || 0) >= item[1];
-  });
+  let key = 'sakeenah_' + id;
+  let count = Number(localStorage.getItem(key) || 0);
+
+  if (count < total) count++;
+
+  localStorage.setItem(key, count);
+  document.getElementById('count-' + id).textContent = count;
 
   const today = new Date().toLocaleDateString();
-  const rewardDay = localStorage.getItem('sakeenah_morning_reward_day');
 
-  if(morningComplete && rewardDay !== today){
-    let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
-    points += 15;
-
-    localStorage.setItem('sakeenah_achievement_points', String(points));
-    localStorage.setItem('sakeenah_morning_reward_day', today);
-
-    if(document.getElementById('achievements').classList.contains('active')){
-      renderAchievements();
+  const groups = [
+    {
+      prefix: 'morning',
+      items: [['morning1',1],['morning2',3],['morning3',3]],
+      reward: 'sakeenah_morning_reward_day'
+    },
+    {
+      prefix: 'evening',
+      items: [['evening1',1],['evening2',3],['evening3',3]],
+      reward: 'sakeenah_evening_reward_day'
     }
-  }
- if(id.startsWith('evening')){
-  const eveningComplete = [
-    ['evening1',1],
-    ['evening2',3],
-    ['evening3',3]
-  ].every(function(item){
-    return Number(localStorage.getItem('sakeenah_' + item[0]) || 0) >= item[1];
+  ];
+
+  groups.forEach(function(group) {
+    if (!id.startsWith(group.prefix)) return;
+
+    const complete = group.items.every(function(item) {
+      return Number(localStorage.getItem('sakeenah_' + item[0]) || 0) >= item[1];
+    });
+
+    const rewardDay = localStorage.getItem(group.reward);
+
+    if (complete && rewardDay !== today) {
+      let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+      points += 15;
+
+      localStorage.setItem('sakeenah_achievement_points', String(points));
+      localStorage.setItem(group.reward, today);
+
+      if (document.getElementById('achievements').classList.contains('active')) {
+        renderAchievements();
+      }
+    }
   });
-
-  const today = new Date().toLocaleDateString();
-  const rewardDay = localStorage.getItem('sakeenah_evening_reward_day');
-
-  if(eveningComplete && rewardDay !== today){
-    let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
-    points += 15;
-
-    localStorage.setItem('sakeenah_achievement_points', String(points));
-    localStorage.setItem('sakeenah_evening_reward_day', today);
-
-    if(document.getElementById('achievements').classList.contains('active')){
-      renderAchievements();
     }
-  }
- }  
-  }
-     }
-    }
-
-    function sakeenahReset(id) {
       localStorage.removeItem('sakeenah_' + id);
       document.getElementById('count-' + id).textContent = 0;
     }
