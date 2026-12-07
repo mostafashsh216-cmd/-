@@ -510,7 +510,11 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
   <h1 class="section-title">📖 المصحف الشريف</h1>
   <p class="sub">القرآن الكريم كاملاً — 114 سورة</p>
-
+<div class="card">
+  <h3>📌 آخر موضع قراءة</h3>
+  <p id="qSaved">لم تحفظ موضع قراءة بعد</p>
+  <button class="action" onclick="qResume()">متابعة القراءة</button>
+</div>
 <div class="card" id="qIndex">
     <input id="qSearch"="🔍 ابحث عن سورة..." oninput="qFilter()">
     <p id="qStatus">جارٍ تحميل فهرس القرآن...</p>
