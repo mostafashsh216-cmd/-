@@ -132,30 +132,42 @@ function sakeenahFindQibla() {
       Math.sin(lat1) * Math.cos(kaabaLat) * Math.cos(dLon);
 
     const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-   if (window.DeviceOrientationEvent) {
-  window.addEventListener('deviceorientation', function(event) {
-    let heading = null;
+   document.getElementById('qiblaDegree').textContent =
+  bearing.toFixed(1) + '°';
 
-    if (typeof event.webkitCompassHeading === 'number') {
-      heading = event.webkitCompassHeading;
-    } else if (event.absolute && typeof event.alpha === 'number') {
-      heading = (360 - event.alpha) % 360;
-    }
+const arrow = document.getElementById('qiblaArrow');
+arrow.style.transform = 'rotate(' + bearing + 'deg)';
 
-    if (heading !== null) {
-      const rotation = bearing - heading;
+function sakeenahOrientation(event) {
+  let heading = null;
 
-      document.getElementById('qiblaArrow').style.transform =
-        'rotate(' + rotation + 'deg)';
-    }
-  }, true);
-   }
+  if (typeof event.webkitCompassHeading === 'number') {
+    heading = event.webkitCompassHeading;
+  } else if (
+    typeof event.alpha === 'number' &&
+    (event.absolute === true ||
+     event.type === 'deviceorientationabsolute')
+  ) {
+    heading = (360 - event.alpha + 360) % 360;
+  }
 
-    document.getElementById('qiblaDegree').textContent =
-      bearing.toFixed(1) + '°';
+  if (heading !== null) {
+    arrow.style.transform =
+      'rotate(' + (bearing - heading) + 'deg)';
+  }
+}
 
-    document.getElementById('qiblaArrow').style.transform =
-      'rotate(' + bearing + 'deg)';
+window.addEventListener(
+  'deviceorientationabsolute',
+  sakeenahOrientation,
+  true
+);
+
+window.addEventListener(
+  'deviceorientation',
+  sakeenahOrientation,
+  true
+);
 
     status.textContent = 'تم حساب اتجاه القبلة من موقعك بنجاح.';
   }, function() {
