@@ -653,12 +653,19 @@ async function qOpen(number, ayah) {
   reader.scrollIntoView({behavior:'smooth'});
 
   try {
-    const r = await fetch(
-      'https://api.alquran.cloud/v1/surah/' +
-      number + '/quran-uthmani'
-    );
-    const d = await r.json();
-    if (d.code !== 200) throw new Error();
+ const r = await fetch(
+  'https://api.alquran.cloud/v1/surah/' +
+  number + '/quran-uthmani'
+);
+const d = await r.json();
+if (d.code !== 200) throw new Error();
+
+qPage = d.data.ayahs.find(a =>
+  ayah ? a.numberInSurah === ayah : true
+)?.page || 1;
+
+document.getElementById('qPageLabel').textContent =
+  'صفحة ' + qPage + ' من 604';  
 
     const area = document.getElementById('qVerses');
     d.data.ayahs.forEach(a => {
