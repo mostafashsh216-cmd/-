@@ -827,7 +827,9 @@ window.addEventListener(
       ['morning1',1],['morning2',3],['morning3',3],
       ['evening1',1],['evening2',3],['evening3',3],
       ['sleep1',1],['sleep2',1],
-      ['prayer1',3],['prayer2',1],['prayer3',1]
+      ['prayer1',3],['prayer2',1],
+['prayerTasbih',33],['prayerTahmid',33],
+['prayerTakbir',33],['prayerTahlil',1]
     ].forEach(function(item) {
       let count = Number(localStorage.getItem('sakeenah_' + item[0]) || 0);
       document.getElementById('count-' + item[0]).textContent = count;
