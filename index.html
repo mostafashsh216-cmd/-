@@ -90,11 +90,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
 }
 
 #tasbih .action{
-  background:#d5b45b;
-  color:#173d2b;
-  border-radius:16px;
+  background:linear-gradient(135deg,#e8cf82,#d5b45b);
+  color:#17432e;
+  border:1px solid #f5e6ad;
+  border-radius:18px;
+  padding:16px 30px;
+  font-size:18px;
   font-weight:800;
-  box-shadow:0 4px 10px #0002;
+  box-shadow:0 6px 16px #0003;
+  transition:transform .15s,box-shadow .15s;
+}
+
+#tasbih .action:active{
+  transform:scale(.94);
+  box-shadow:0 2px 6px #0003;
 }
 
 #tasbih .secondary{
