@@ -1318,6 +1318,64 @@ function renderAchievements(){
     document.getElementById('achievementNext').textContent = 'وصلت إلى أعلى مستوى! 👑';
   }
 }
+ function initPrayerTracker(){
+  const ids = [
+    'prayerFajr',
+    'prayerDhuhr',
+    'prayerAsr',
+    'prayerMaghrib',
+    'prayerIsha'
+  ];
+
+  const today = new Date().toLocaleDateString();
+  const dayKey = 'sakeenah_prayer_day';
+  const savedKey = 'sakeenah_prayer_done';
+  const rewardKey = 'sakeenah_prayer_reward_day';
+
+  if(localStorage.getItem(dayKey) !== today){
+    localStorage.removeItem(savedKey);
+    localStorage.setItem(dayKey, today);
+  }
+
+  let saved = JSON.parse(localStorage.getItem(savedKey) || '[]');
+
+  ids.forEach(function(id){
+    const checkbox = document.getElementById(id);
+    if(!checkbox) return;
+
+    checkbox.checked = saved.includes(id);
+
+    checkbox.addEventListener('change', function(){
+      saved = ids.filter(function(item){
+        return document.getElementById(item).checked;
+      });
+
+      localStorage.setItem(savedKey, JSON.stringify(saved));
+
+      const status = document.getElementById('prayerPointsStatus');
+
+      if(saved.length === 5){
+        if(localStorage.getItem(rewardKey) !== today){
+          let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+          points += 25;
+          localStorage.setItem('sakeenah_achievement_points', String(points));
+          localStorage.setItem(rewardKey, today);
+          status.textContent = 'أحسنت! حصلت على ٢٥ نقطة اليوم 🌟';
+        } else {
+          status.textContent = 'أكملت صلواتك اليوم، وتم احتساب نقاطك مسبقاً 🌿';
+        }
+
+        if(document.getElementById('achievements').classList.contains('active')){
+          renderAchievements();
+        }
+      } else {
+        status.textContent = 'أنجزت ' + saved.length + ' من ٥ صلوات 🌿';
+      }
+    });
+  });
+}
+
+initPrayerTracker();
 </script>
  
 
