@@ -80,33 +80,65 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
   <div class="card"><b style="color:var(--green)">🌱 تذكير اليوم</b><p class="sub">القليل الدائم خير من الكثير المنقطع. خذ لحظة هادئة للذكر.</p></div>
  </section>
 
+
 <section id="qibla" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
 
   <h1 class="section-title">🧭 بوصلة القبلة</h1>
-  <p class="sub">اعرف اتجاه الكعبة المشرفة من موقعك</p>
+  <p class="sub">رفيقك لمعرفة اتجاه الكعبة المشرفة</p>
 
-  <div class="card" style="text-align:center">
-    <div id="qiblaStatus">اضغط الزر لتحديد اتجاه القبلة</div>
+  <div class="card" style="text-align:center;padding:22px 14px;background:linear-gradient(145deg,#ffffff,#f0f7f1);border:1px solid #d5e8d9;border-radius:24px">
 
-    <div style="width:220px;height:220px;border:8px solid #176b45;border-radius:50%;margin:25px auto;display:flex;align-items:center;justify-content:center;position:relative;background:#eaf5ed">
-      <div style="position:absolute;top:8px;font-weight:bold;color:#176b45">شمال</div>
-      <div id="qiblaArrow" style="font-size:75px;color:#176b45;transform:rotate(0deg)">⬆️</div>
-      <div style="position:absolute;bottom:8px;font-weight:bold">🕋 القبلة</div>
+    <div style="font-size:13px;color:#176b45;font-weight:bold;margin-bottom:8px">
+      اتجاه القبلة من موقعك الحالي
     </div>
 
-    <h2 id="qiblaDegree">--°</h2>
-    <p class="small">زاوية اتجاه القبلة من الشمال</p>
+    <div id="qiblaStatus" style="font-size:13px;color:#647568;margin-bottom:18px">
+      اضغط الزر لتحديد اتجاه القبلة
+    </div>
 
-    <button class="action" onclick="sakeenahFindQibla()">
-      تحديد اتجاه القبلة
+    <div style="width:270px;height:270px;max-width:85vw;max-height:85vw;margin:10px auto 22px;position:relative;border-radius:50%;background:radial-gradient(circle,#ffffff 48%,#eaf5ed 49%,#dcecdf 70%,#176b45 71%,#105337 74%,#eaf5ed 75%);box-shadow:0 8px 24px #10533725,inset 0 0 0 2px #d5b45b">
+
+      <div style="position:absolute;inset:12px;border-radius:50%;border:1px solid #b7d2bd;background:repeating-conic-gradient(from 0deg,#176b45 0deg 1deg,transparent 1deg 10deg);opacity:.35"></div>
+
+      <div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);font-weight:bold;color:#105337;font-size:15px">شمال</div>
+      <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-weight:bold;color:#105337;font-size:15px">جنوب</div>
+      <div style="position:absolute;right:19px;top:50%;transform:translateY(-50%);font-weight:bold;color:#105337">شرق</div>
+      <div style="position:absolute;left:19px;top:50%;transform:translateY(-50%);font-weight:bold;color:#105337">غرب</div>
+
+      <div style="position:absolute;top:50%;left:50%;width:1px;height:1px">
+        <div id="qiblaArrow" style="position:absolute;width:18px;height:112px;left:-9px;top:-56px;transform:rotate(0deg);transform-origin:50% 50%">
+          <div style="position:absolute;top:0;left:0;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:28px solid #d5b45b;filter:drop-shadow(0 2px 2px #0003)"></div>
+          <div style="position:absolute;top:27px;left:6px;width:6px;height:65px;background:linear-gradient(90deg,#105337,#25865a,#105337);border-radius:5px"></div>
+          <div style="position:absolute;bottom:0;left:4px;width:10px;height:12px;background:#d5b45b;border-radius:50%"></div>
+        </div>
+      </div>
+
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#176b45,#105337);border:3px solid #d5b45b;display:flex;align-items:center;justify-content:center;color:white;font-size:21px;box-shadow:0 3px 9px #0003">
+        🕋
+      </div>
+    </div>
+
+    <div style="background:#eaf5ed;border:1px solid #d5e8d9;border-radius:17px;padding:14px;margin:10px 0 18px">
+      <div style="font-size:12px;color:#58715e">زاوية اتجاه القبلة</div>
+      <div id="qiblaDegree" style="font-size:35px;font-weight:bold;color:#176b45;margin:4px 0">--°</div>
+      <div style="font-size:11px;color:#718477">بالدرجات من اتجاه الشمال</div>
+    </div>
+
+    <button class="action" onclick="sakeenahFindQibla()" style="width:100%;padding:15px;border-radius:14px;font-size:16px">
+      🧭 تحديد اتجاه القبلة
     </button>
+
+    <p style="font-size:11px;color:#718477;margin:14px 0 0">
+      بوصلة سكينة • دليلك إلى القبلة
+    </p>
   </div>
 
-  <div class="note">
-    اسمح للموقع بالوصول إلى موقعك. للحصول على اتجاه دقيق، ضع الهاتف بشكل أفقي وابتعد عن الأجسام المعدنية.
+  <div class="note" style="margin-top:15px">
+    اسمح للموقع بالوصول إلى موقعك. للحصول على اتجاه أدق، ضع الهاتف بشكل أفقي وابتعد عن الأجسام المعدنية.
   </div>
 </section>
+ 
 
 <script>
 function sakeenahFindQibla() {
