@@ -1206,7 +1206,43 @@ function showPage(id){
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo(0,0);
 }
-renderCount();
+const achievementLevels = [
+  {points:0, name:'مبتدئ', badge:'🌱'},
+  {points:150, name:'محب الذكر', badge:'📿'},
+  {points:400, name:'مواظب', badge:'🌿'},
+  {points:800, name:'رفيق القرآن', badge:'📖'},
+  {points:1400, name:'عمّار المساجد', badge:'🕌'},
+  {points:2200, name:'نور الإيمان', badge:'⭐'},
+  {points:3300, name:'قدوة الخير', badge:'🏅'},
+  {points:5000, name:'شيخ مدينتك', badge:'👑'}
+];
+
+function renderAchievements(){
+  const points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+  let current = achievementLevels[0];
+  let next = null;
+
+  achievementLevels.forEach((level, i) => {
+    if(points >= level.points){
+      current = level;
+      next = achievementLevels[i + 1] || null;
+    }
+  });
+
+  document.getElementById('achievementPoints').textContent = points;
+  document.getElementById('achievementLevel').textContent = current.name;
+  document.getElementById('achievementBadge').textContent = current.badge;
+
+  if(next){
+    const progress = ((points - current.points) / (next.points - current.points)) * 100;
+    document.getElementById('achievementProgress').style.width = progress + '%';
+    document.getElementById('achievementNext').textContent =
+      'باقي ' + (next.points - points) + ' نقطة للوصول إلى ' + next.name;
+  } else {
+    document.getElementById('achievementProgress').style.width = '100%';
+    document.getElementById('achievementNext').textContent = 'وصلت إلى أعلى مستوى! 👑';
+  }
+}
 </script>
  
 
