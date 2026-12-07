@@ -1198,6 +1198,7 @@ function increment(){
   localStorage.setItem('sakeenah_achievement_points',String(points));
 
   renderCount();
+ if(document.getElementById('achievements').classList.contains('active')) renderAchievements();
 }
 function resetCount(){if(confirm('هل تريد تصفير العداد؟')){count=0;localStorage.setItem('sakeenah_count','0');renderCount()}}
 function showPage(id){
