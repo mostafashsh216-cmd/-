@@ -1177,7 +1177,28 @@ function sakeenahUpdateCountdown() {
 <script>
 let count=Number(localStorage.getItem('sakeenah_count')||0);
 function renderCount(){document.getElementById('count').textContent=count}
-function increment(){count++;localStorage.setItem('sakeenah_count',String(count));renderCount()}
+function increment(){
+  count++;
+  localStorage.setItem('sakeenah_count',String(count));
+
+  let total = Number(localStorage.getItem('sakeenah_total_dhikr') || (count - 1));
+  let milestones = Number(localStorage.getItem('sakeenah_dhikr_milestones') || Math.floor(total / 10));
+  let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+
+  total++;
+
+  let newMilestones = Math.floor(total / 10);
+
+  if(newMilestones > milestones){
+    points += (newMilestones - milestones) * 5;
+  }
+
+  localStorage.setItem('sakeenah_total_dhikr',String(total));
+  localStorage.setItem('sakeenah_dhikr_milestones',String(newMilestones));
+  localStorage.setItem('sakeenah_achievement_points',String(points));
+
+  renderCount();
+}
 function resetCount(){if(confirm('هل تريد تصفير العداد؟')){count=0;localStorage.setItem('sakeenah_count','0');renderCount()}}
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
