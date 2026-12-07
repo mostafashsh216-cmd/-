@@ -132,6 +132,24 @@ function sakeenahFindQibla() {
       Math.sin(lat1) * Math.cos(kaabaLat) * Math.cos(dLon);
 
     const bearing = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+   if (window.DeviceOrientationEvent) {
+  window.addEventListener('deviceorientation', function(event) {
+    let heading = null;
+
+    if (typeof event.webkitCompassHeading === 'number') {
+      heading = event.webkitCompassHeading;
+    } else if (event.absolute && typeof event.alpha === 'number') {
+      heading = (360 - event.alpha) % 360;
+    }
+
+    if (heading !== null) {
+      const rotation = bearing - heading;
+
+      document.getElementById('qiblaArrow').style.transform =
+        'rotate(' + rotation + 'deg)';
+    }
+  }, true);
+   }
 
     document.getElementById('qiblaDegree').textContent =
       bearing.toFixed(1) + '°';
