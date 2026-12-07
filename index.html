@@ -1255,23 +1255,44 @@ function increment(){
   localStorage.setItem('sakeenah_count',String(count));
 
   let total = Number(localStorage.getItem('sakeenah_total_dhikr') || (count - 1));
-  let milestones = Number(localStorage.getItem('sakeenah_dhikr_milestones') || Math.floor(total / 10));
-  let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
-
   total++;
 
-  let newMilestones = Math.floor(total / 10);
+  localStorage.setItem('sakeenah_total_dhikr',String(total));
+
+  const today = new Date().getFullYear() + '-' +
+    (new Date().getMonth() + 1) + '-' + new Date().getDate();
+
+  const dayKey = 'sakeenah_dhikr_day';
+  const dailyCountKey = 'sakeenah_dhikr_daily_count';
+  const dailyMilestonesKey = 'sakeenah_dhikr_daily_milestones';
+
+  if(localStorage.getItem(dayKey) !== today){
+    localStorage.setItem(dayKey,today);
+    localStorage.setItem(dailyCountKey,'0');
+    localStorage.setItem(dailyMilestonesKey,'0');
+  }
+
+  let dailyCount = Number(localStorage.getItem(dailyCountKey) || 0);
+  let milestones = Number(localStorage.getItem(dailyMilestonesKey) || 0);
+  let points = Number(localStorage.getItem('sakeenah_achievement_points') || 0);
+
+  dailyCount++;
+
+  let newMilestones = Math.min(Math.floor(dailyCount / 10),9);
 
   if(newMilestones > milestones){
     points += (newMilestones - milestones) * 5;
   }
 
-  localStorage.setItem('sakeenah_total_dhikr',String(total));
-  localStorage.setItem('sakeenah_dhikr_milestones',String(newMilestones));
+  localStorage.setItem(dailyCountKey,String(dailyCount));
+  localStorage.setItem(dailyMilestonesKey,String(newMilestones));
   localStorage.setItem('sakeenah_achievement_points',String(points));
 
   renderCount();
- if(document.getElementById('achievements').classList.contains('active')) renderAchievements();
+
+  if(document.getElementById('achievements').classList.contains('active')){
+    renderAchievements();
+  }
 }
 function resetCount(){if(confirm('هل تريد تصفير العداد؟')){count=0;localStorage.setItem('sakeenah_count','0');renderCount()}}
 function showPage(id){
