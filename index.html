@@ -655,8 +655,8 @@ function qBackToList() {
 async function qOpen(number, ayah) {
   qCurrent = number;
   const reader = document.getElementById('qReader');
-  reader.hidden = false;
-document.getElementById('qIndex').hidden = true;
+  reader.style.display = 'block';
+document.getElementById('qIndex').style.display = 'none';
   document.getElementById('qTitle').textContent =
     qSurahs[number - 1].name;
   document.getElementById('qInfo').textContent = 'جارٍ تحميل الآيات...';
