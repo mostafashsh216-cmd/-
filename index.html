@@ -1217,6 +1217,46 @@ renderCount();
   </div>
 </section>
 
+<section id="achievements" class="page">
+  <button class="back" onclick="showPage('home')">→ الرئيسية</button>
+
+  <h1 class="section-title">🏆 إنجازاتي</h1>
+  <p class="sub">كل خطوة طيبة تقرّبك من هدفك 🌿</p>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:65px" id="achievementBadge">🌱</div>
+    <h2 id="achievementLevel">مبتدئ</h2>
+    <p>مجموع نقاطك</p>
+    <strong id="achievementPoints" style="font-size:32px;color:#176b45">0</strong>
+
+    <div style="background:#eaf5ed;border-radius:20px;height:13px;margin:18px 0;overflow:hidden">
+      <div id="achievementProgress" style="height:100%;width:0%;background:#176b45;border-radius:20px"></div>
+    </div>
+
+    <p id="achievementNext" class="small">بداية رحلتك الجميلة ❤️</p>
+  </div>
+
+  <div class="card">
+    <h2>🎖️ مستويات سكينة</h2>
+    <div id="achievementLevels">
+
+      <p>🌱 مبتدئ — 0 نقطة</p>
+      <p>📿 محب الذكر — 150 نقطة</p>
+      <p>🌿 مواظب — 400 نقطة</p>
+      <p>📖 رفيق القرآن — 800 نقطة</p>
+      <p>🕌 عمّار المساجد — 1,400 نقطة</p>
+      <p>⭐ نور الإيمان — 2,200 نقطة</p>
+      <p>🏅 قدوة الخير — 3,300 نقطة</p>
+      <p>👑 شيخ مدينتك — 5,000 نقطة</p>
+
+    </div>
+  </div>
+
+  <div class="note">
+    الإنجازات وسيلة للتشجيع على الخير، وليست مقياساً للإيمان أو التقوى.
+  </div>
+</section>
+ 
 <script>
 (function(){
   const key = 'sakeenah_tree_v1';
