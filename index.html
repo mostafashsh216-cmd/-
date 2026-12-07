@@ -668,7 +668,7 @@ document.getElementById('qPageLabel').textContent =
   'صفحة ' + qPage + ' من 604';  
 
     const area = document.getElementById('qVerses');
-    d.data.ayahs.forEach(a => {
+   d.data.ayahs.filter(a => a.page === qPage).forEach(a => { 
       const span = document.createElement('span');
       span.textContent = a.text + ' ۞ ';
       span.style.cursor = 'pointer';
