@@ -716,11 +716,33 @@ window.addEventListener(
       <button class="secondary" onclick="sakeenahReset('prayer2')">إعادة</button>
     </div>
     <div class="card">
-      <div class="dhikr">سُبْحَانَ اللَّهِ 33 مرة، وَالْحَمْدُ لِلَّهِ 33 مرة، وَاللَّهُ أَكْبَرُ 33 مرة، ثم: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلك وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
-      <p>مرة واحدة · صحيح مسلم 597</p>
-      <button class="secondary" onclick="sakeenahTap('prayer3',1)">أتممت الذكر <span id="count-prayer3">0</span>/1</button>
-      <button class="secondary" onclick="sakeenahReset('prayer3')">إعادة</button>
+        <div class="card">
+      <div class="dhikr">سُبْحَانَ اللَّهِ</div>
+      <p>33 مرة</p>
+      <button class="secondary" onclick="sakeenahTap('prayerTasbih',33)">تسبيح <span id="count-prayerTasbih">0</span>/33</button>
+      <button class="secondary" onclick="sakeenahReset('prayerTasbih')">إعادة</button>
     </div>
+
+    <div class="card">
+      <div class="dhikr">الْحَمْدُ لِلَّهِ</div>
+      <p>33 مرة</p>
+      <button class="secondary" onclick="sakeenahTap('prayerTahmid',33)">تحميد <span id="count-prayerTahmid">0</span>/33</button>
+      <button class="secondary" onclick="sakeenahReset('prayerTahmid')">إعادة</button>
+    </div>
+
+    <div class="card">
+      <div class="dhikr">اللَّهُ أَكْبَرُ</div>
+      <p>33 مرة</p>
+      <button class="secondary" onclick="sakeenahTap('prayerTakbir',33)">تكبير <span id="count-prayerTakbir">0</span>/33</button>
+      <button class="secondary" onclick="sakeenahReset('prayerTakbir')">إعادة</button>
+    </div>
+
+    <div class="card">
+      <div class="dhikr">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <p>مرة واحدة</p>
+      <button class="secondary" onclick="sakeenahTap('prayerTahlil',1)">تم الذكر <span id="count-prayerTahlil">0</span>/1</button>
+      <button class="secondary" onclick="sakeenahReset('prayerTahlil')">إعادة</button>
+    </div>  
   </div>
 
   <script>
