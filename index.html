@@ -1823,6 +1823,7 @@ function resetCount(){if(confirm('هل تريد تصفير العداد؟')){cou
 function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ if (id === 'prayer') sakeenahLocate();
  if(id === 'achievements') renderAchievements();
  document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo(0,0);
