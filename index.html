@@ -548,7 +548,8 @@ sakeenahLoadPrayerSettings();
 if (darkToggle) darkToggle.checked = dark;
   sakeenahSetDarkMode(dark);
 
-  document.getElementById('fontSizeSetting').value = font;
+  const fontSetting = document.getElementById('fontSizeSetting');
+if (fontSetting) fontSetting.value = font;
   sakeenahSetFontSize(font);
   }
   function sakeenahSetDarkMode(enabled) {
