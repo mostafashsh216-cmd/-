@@ -26,16 +26,19 @@ h1{font-size:21px;margin:0 0 6px}
 .small{font-size:12px;color:var(--muted);line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{
-  border:1px solid #d5b45b66;
-  border-radius:20px;
-  background:linear-gradient(145deg,#ffffff,#f7fbf7);
-  padding:19px 14px;
+.tile{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #d5b45b70;
+  border-radius:23px;
+  background:linear-gradient(145deg,#ffffff 0%,#f4f8f3 100%);
+  padding:20px 15px;
   text-align:right;
   cursor:pointer;
   color:var(--ink);
   font:inherit;
-  min-height:118px;
-  box-shadow:0 4px 13px rgba(16,83,55,.07);
+  min-height:132px;
+  box-shadow:0 6px 18px rgba(16,83,55,.09);
   transition:transform .2s,box-shadow .2s;
 }
 .tile:active,.action:active{
