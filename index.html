@@ -1746,7 +1746,7 @@ const currentParts = hijriFormat.formatToParts(sakeenahHijriViewDate);
     const monthDays = [];
 
     for (let i = -35; i <= 35; i++) {
-      const date = new Date(today);
+      const date = new Date(sakeenahHijriViewDate);
       date.setDate(today.getDate() + i);
 
       const parts = hijriFormat.formatToParts(date);
