@@ -1631,7 +1631,19 @@ function sakeenahLocate() {
     return;
   }
 
-  status.textContent = 'بانتظار موافقتك على الموقع...';
+  const savedLat = localStorage.getItem('sakeenah_lat');
+const savedLon = localStorage.getItem('sakeenah_lon');
+
+if (savedLat && savedLon) {
+  const url =
+    'https://api.aladhan.com/v1/timings?latitude=' +
+    savedLat + '&longitude=' + savedLon + '&method=3';
+
+  sakeenahGetPrayer(url, 'موقعك المحفوظ');
+  return;
+}
+
+status.textContent = 'بانتظار موافقتك على الموقع...';
 
   navigator.geolocation.getCurrentPosition(
     function(position) {
