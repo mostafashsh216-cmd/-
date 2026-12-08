@@ -1578,20 +1578,19 @@ async function sakeenahGetPrayer(url, locationName) {
     list.innerHTML = '';
 
     names.forEach(function(item) {
-      const row = document.createElement('p');
-      row.style.cssText =
-        'display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #ddd';
+  const row = document.createElement('div');
+  row.className = 'prayer-time-row';
 
-      const name = document.createElement('b');
-      name.textContent = item[1];
+  const name = document.createElement('b');
+  name.textContent = item[1];
 
-      const time = document.createElement('span');
-      time.textContent = sakeenahPrayerData.timings[item[0]];
+  const time = document.createElement('span');
+  time.textContent = sakeenahPrayerData.timings[item[0]];
 
-      row.appendChild(name);
-      row.appendChild(time);
-      list.appendChild(row);
-    });
+  row.appendChild(name);
+  row.appendChild(time);
+  list.appendChild(row);
+});
 
     document.getElementById('prayerTimesCard').hidden = false;
     document.getElementById('nextPrayerCard').hidden = false;
