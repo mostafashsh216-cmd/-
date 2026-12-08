@@ -2657,7 +2657,57 @@ function sakeenahCity() {
 
   sakeenahGetPrayer(url, city + '، ' + country);
 }
+function sakeenahCheckPrayerNotifications() {
+  if (!sakeenahPrayerData) return;
+  if (!('Notification' in window)) return;
+  if (Notification.permission !== 'granted') return;
 
+  const timezone = sakeenahPrayerData.meta.timezone;
+
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date());
+
+  const v = {};
+  parts.forEach(p => v[p.type] = p.value);
+
+  const today = `${v.year}-${v.month}-${v.day}`;
+  const currentTime = `${v.hour}:${v.minute}`;
+
+  const prayers = [
+    ['Fajr', 'الفجر'],
+    ['Dhuhr', 'الظهر'],
+    ['Asr', 'العصر'],
+    ['Maghrib', 'المغرب'],
+    ['Isha', 'العشاء']
+  ];
+
+  prayers.forEach(([key, name]) => {
+    const checkbox = document.getElementById('notify' + key);
+    if (checkbox && !checkbox.checked) return;
+
+    const prayerTime =
+      sakeenahPrayerData.timings[key].split(' ')[0];
+
+    if (prayerTime !== currentTime) return;
+
+    const storageKey = 'sakeenah_notified_' + today + '_' + key;
+
+    if (localStorage.getItem(storageKey)) return;
+
+    new Notification('حان وقت صلاة ' + name, {
+      body: 'حيّ على الصلاة 🌿'
+    });
+
+    localStorage.setItem(storageKey, 'true');
+  });
+}
 function sakeenahUpdateCountdown() {
   if (!sakeenahPrayerData) return;
 
