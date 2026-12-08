@@ -917,7 +917,68 @@ timesThirtyFour: '34 times',
         if (heading) heading.textContent = sectionTitles[id];
       }
     });
-  }  
+  }
+    const quran = document.getElementById('quran');
+  if (quran) {
+    const back = quran.querySelector('.back');
+    if (back) back.textContent = t.back;
+
+    setText('#quran > .section-title', t.quranTitle);
+    setText('#quran > .sub', t.quranDescription);
+
+    const cards = quran.querySelectorAll(':scope > .card');
+    if (cards[0]) {
+      const heading = cards[0].querySelector('h3');
+      const text = cards[0].querySelector('p');
+      const button = cards[0].querySelector('button');
+      if (heading) heading.textContent = t.lastPosition;
+      if (button) button.textContent = t.resumeReading;
+      if (text) {
+        const saved = JSON.parse(localStorage.getItem('sakeenah_quran_saved') || 'null');
+        text.textContent = saved && qSurahs[saved.surah - 1]
+          ? t.surah + ' ' + qSurahs[saved.surah - 1].name + ' — ' + t.ayah + ' ' + saved.ayah
+          : t.noSavedPosition;
+      }
+    }
+
+    const search = document.getElementById('qSearch');
+    if (search) search.placeholder = t.searchSurah;
+
+    const status = document.getElementById('qStatus');
+    if (status && !qSurahs.length) status.textContent = t.loadingIndex;
+
+    const reader = document.getElementById('qReader');
+    if (reader) {
+      const readerButtons = reader.querySelectorAll('button');
+      if (readerButtons[0]) readerButtons[0].textContent = t.backToSurahs;
+      if (readerButtons[1]) readerButtons[1].textContent = t.previous;
+      if (readerButtons[2]) readerButtons[2].textContent = t.next;
+      if (readerButtons[3]) readerButtons[3].textContent = t.increaseFont;
+      if (readerButtons[4]) readerButtons[4].textContent = t.decreaseFont;
+      if (readerButtons[5]) readerButtons[5].textContent = t.completeSurah;
+
+      const label = reader.querySelector('label');
+      if (label) label.textContent = t.chooseReciter;
+
+      const reciters = document.getElementById('qReciter');
+      if (reciters && reciters.options.length >= 2) {
+        reciters.options[0].textContent = t.reciterLuhaidan;
+        reciters.options[1].textContent = t.reciterDosari;
+      }
+
+      const audioStatus = document.getElementById('qAudioStatus');
+      if (audioStatus) audioStatus.textContent = t.audioReady;
+    }
+
+    const progress = document.querySelector('#quran #qProgress');
+    if (progress) {
+      const done = JSON.parse(localStorage.getItem('sakeenah_quran_done') || '[]');
+      progress.textContent = t.completedReading + ' ' + done.length + ' ' + t.of + ' 114 Surahs';
+    }
+
+    const progressHeading = quran.querySelector('#qProgress')?.previousElementSibling;
+    if (progressHeading) progressHeading.textContent = t.khatmaProgress;
+  }
   }
         
 
