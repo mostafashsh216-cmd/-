@@ -2085,6 +2085,11 @@ function sakeenahUpdateCountdown() {
   document.getElementById('nextPrayerName').textContent = next.name;
   document.getElementById('nextPrayerCountdown').textContent =
     h + ':' + m + ':' + s;
+  const homeName = document.getElementById('homeNextPrayerName');
+const homeCountdown = document.getElementById('homeNextPrayerCountdown');
+
+if (homeName) homeName.textContent = next.name;
+if (homeCountdown) homeCountdown.textContent = h + ':' + m + ':' + s;
 }
 </script>
  
