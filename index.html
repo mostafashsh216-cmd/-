@@ -1561,7 +1561,22 @@ qInit();
     موقعك لا يُستخدم إلا بعد موافقتك.
   </div>
 </section>
+<section id="hijri" class="page">
+  <button class="back" onclick="showPage('home')">→ الرئيسية</button>
 
+  <h1 class="section-title">🌙 التقويم الهجري</h1>
+
+  <div class="card" id="hijriCalendarCard">
+    <p>التاريخ الهجري اليوم</p>
+    <h2 id="hijriDate">جارٍ تحميل التاريخ...</h2>
+    <p id="gregorianDate"></p>
+  </div>
+
+  <div class="card">
+    <h3>📅 معلومات اليوم</h3>
+    <p id="hijriDayInfo">أهلاً بك في التقويم الهجري 🌿</p>
+  </div>
+</section>
 <script>
 let sakeenahPrayerData = null;
 let sakeenahPrayerTimer = null;
