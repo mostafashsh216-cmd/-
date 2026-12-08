@@ -262,10 +262,27 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 20px}
   </div>
   <div style="font-size:38px">🕌</div>
   </div>
-  <div class="card prayer">
-   <div class="prayer-row"><strong>🕌 مواقيت الصلاة</strong><span class="small">قريباً</span></div>
-   <button class="tile" onclick="showPage('qibla')"><span class="emoji">🧭</span><b>بوصلة القبلة</b><span>اعرف اتجاه الكعبة</span></button>
-   <p class="small">سنضيف مواقيت الصلاة حسب مدينتك وطريقة الحساب التي تختارها.</p>
+  <div class="card prayer" style="background:linear-gradient(145deg,#f8fbf7,#eaf5ed);border:1px solid #d5b45b;border-radius:22px;padding:20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <strong style="color:#105337;font-size:17px">🕌 مواقيت الصلاة</strong>
+    <span style="font-size:12px;color:#176b45;background:#dcecdf;padding:6px 10px;border-radius:20px">متابعة الصلاة</span>
+  </div>
+
+  <p style="color:#58715e;font-size:13px;margin:0 0 14px">
+    تعرّف على مواقيت الصلاة واتجاه القبلة من مكانك.
+  </p>
+
+  <button class="tile" onclick="showPage('prayer')">
+    <span class="emoji">⏰</span>
+    <b>مواقيت الصلاة</b>
+    <span>المواقيت والعد التنازلي للصلاة القادمة</span>
+  </button>
+
+  <button class="tile" onclick="showPage('qibla')">
+    <span class="emoji">🧭</span>
+    <b>بوصلة القبلة</b>
+    <span>اعرف اتجاه الكعبة المشرفة</span>
+  </button>
   </div>
   <h2 class="section-title">ماذا تريد أن تفعل؟</h2>
   <div class="grid">
