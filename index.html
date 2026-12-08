@@ -1612,6 +1612,7 @@ async function sakeenahGetPrayer(url, locationName) {
     document.getElementById('nextPrayerCard').hidden = false;
 
     status.textContent = 'تم تحميل المواقيت بنجاح ❤️';
+   document.getElementById('prayerLocationCard').hidden = true;
 
     if (sakeenahPrayerTimer) clearInterval(sakeenahPrayerTimer);
     sakeenahUpdateCountdown();
