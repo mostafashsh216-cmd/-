@@ -1836,6 +1836,7 @@ qInit();
 </div>
   
 </section>
+
 <section id="settings" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
 
@@ -1861,11 +1862,45 @@ qInit();
     <p class="small">يمكنك كتم صوت الأذان مع إبقاء التنبيهات مفعّلة.</p>
 
     <button class="action" onclick="sakeenahSavePrayerSettings()">
-      حفظ الإعدادات
+      حفظ إعدادات الصلاة
     </button>
     <p id="prayerSettingsStatus"></p>
   </div>
-</section>  
+
+  <div class="card">
+    <h2>🌙 المظهر</h2>
+    <label>
+      <input type="checkbox" id="darkModeToggle" onchange="sakeenahSetDarkMode(this.checked)">
+      تفعيل الوضع الليلي
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>🔠 حجم الخط</h2>
+    <select id="fontSizeSetting" onchange="sakeenahSetFontSize(this.value)">
+      <option value="small">صغير</option>
+      <option value="medium" selected>متوسط</option>
+      <option value="large">كبير</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>🌐 اللغة</h2>
+    <select id="languageSetting" onchange="sakeenahSetLanguage(this.value)">
+      <option value="ar" selected>العربية</option>
+      <option value="en">English</option>
+    </select>
+    <p class="small">ترجمة واجهات التطبيق للإنجليزية تحتاج استكمالًا قبل تفعيلها بالكامل.</p>
+  </div>
+
+  <div class="card">
+    <h2>🌿 عن سكينة</h2>
+    <p>سكينة رفيقك للذكر والقرآن والصلاة.</p>
+    <p class="small">مشروع مجاني، نسعى أن يكون صدقة جارية ونفعًا لكل من يستخدمه.</p>
+    <p class="small">نسأل الله القبول والنفع 🤍</p>
+  </div>
+</section>
+  
 <section id="hijri" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
 
