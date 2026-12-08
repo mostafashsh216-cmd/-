@@ -1,0 +1,12 @@
+{
+  "background_color": "#166943",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "سكينة | رفيقك للذكر والقرآن",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "سكينة",
+  "start_url": "/",
+  "theme_color": "#f7faf7",
+  "description": "سكينة، رفيقك للذكر والقرآن والصلاة، تطبيق إسلامي مجاني لطمأنينة القلب."
+}
