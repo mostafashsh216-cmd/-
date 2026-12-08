@@ -551,12 +551,100 @@ function sakeenahSetFontSize(size) {
   localStorage.setItem('sakeenah_font_size', size);
 }
 
+
 function sakeenahSetLanguage(language) {
   localStorage.setItem('sakeenah_language', language);
-  alert(language === 'en'
-    ? 'English translation is not available yet.'
-    : 'تم اختيار اللغة العربية 🌿');
-}
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+
+  const translations = {
+    ar: {
+      brand: '🌿 سكينة',
+      subtitle: 'رفيقك للذكر والقرآن والصلاة',
+      home: 'الرئيسية',
+      settings: 'إعدادات سكينة',
+      greeting: '🌙 أهلاً بك في سكينة',
+      welcome: 'مساحةٌ لطمأنينة قلبك',
+      discover: '✨ اكتشف سكينة',
+      tasbih: 'عداد الاستغفار',
+      adhkar: 'الأذكار اليومية',
+      quran: 'القرآن الكريم',
+      hadith: 'أحاديث نبوية',
+      achievements: 'إنجازاتي',
+      names: 'أسماء الله الحسنى',
+      qibla: 'بوصلة القبلة',
+      hijri: 'التقويم الهجري',
+      prayer: 'مواقيت الصلاة',
+      appearance: '🌙 المظهر',
+      dark: 'تفعيل الوضع الليلي',
+      font: '🔠 حجم الخط',
+      language: '🌐 اللغة',
+      about: '🌿 عن سكينة'
+    },
+    en: {
+      brand: '🌿 Sakeenah',
+      subtitle: 'Your companion for Dhikr, Quran and prayer',
+      home: 'Home',
+      settings: 'Sakeenah Settings',
+      greeting: '🌙 Welcome to Sakeenah',
+      welcome: 'A space for peace of heart',
+      discover: '✨ Discover Sakeenah',
+      tasbih: 'Istighfar Counter',
+      adhkar: 'Daily Adhkar',
+      quran: 'The Holy Quran',
+      hadith: 'Prophetic Hadiths',
+      achievements: 'My Achievements',
+      names: 'Names of Allah',
+      qibla: 'Qibla Compass',
+      hijri: 'Hijri Calendar',
+      prayer: 'Prayer Times',
+      appearance: '🌙 Appearance',
+      dark: 'Enable Dark Mode',
+      font: '🔠 Font Size',
+      language: '🌐 Language',
+      about: '🌿 About Sakeenah'
+    }
+  };
+
+  const t = translations[language] || translations.ar;
+
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value;
+  };
+
+  setText('.brand', t.brand);
+  setText('.brand small', t.subtitle);
+  setText('#home .greeting div div', t.greeting);
+  setText('#home .greeting h1', t.welcome);
+  setText('#home .section-title', t.discover);
+
+  const tiles = document.querySelectorAll('#home .tile');
+  const keys = ['prayer', 'tasbih', 'adhkar', 'quran', 'hadith', 'achievements', 'names', 'qibla', 'hijri'];
+
+  tiles.forEach((tile, index) => {
+    if (keys[index]) {
+      const title = tile.querySelector('b');
+      if (title) title.textContent = t[keys[index]];
+    }
+  });
+
+  const settingsTitle = document.querySelector('#settings h1');
+  if (settingsTitle) settingsTitle.textContent = '⚙️ ' + t.settings;
+
+  const settingsCards = document.querySelectorAll('#settings .card h2');
+  if (settingsCards[1]) settingsCards[1].textContent = t.appearance;
+  if (settingsCards[2]) settingsCards[2].textContent = t.font;
+  if (settingsCards[3]) settingsCards[3].textContent = t.language;
+  if (settingsCards[4]) settingsCards[4].textContent = t.about;
+
+  const darkLabel = document.querySelector('#darkModeToggle')?.parentElement;
+  if (darkLabel) darkLabel.lastChild.textContent = ' ' + t.dark;
+
+  document.getElementById('languageSetting').value = language;
+    }
+  
 
 function sakeenahLoadAppearanceSettings() {
   const dark = localStorage.getItem('sakeenah_dark_mode') === 'true';
