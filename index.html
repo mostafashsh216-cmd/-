@@ -2588,7 +2588,10 @@ async function sakeenahGetPrayer(url, locationName) {
 
     if (sakeenahPrayerTimer) clearInterval(sakeenahPrayerTimer);
     sakeenahUpdateCountdown();
-    sakeenahPrayerTimer = setInterval(sakeenahUpdateCountdown, 1000);
+    sakeenahPrayerTimer = setInterval(function() {
+  sakeenahUpdateCountdown();
+  sakeenahCheckPrayerNotifications();
+}, 1000);
 
   } catch (error) {
     status.textContent =
