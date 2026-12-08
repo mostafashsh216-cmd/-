@@ -2542,6 +2542,13 @@ function renderAchievements(){
 }
 window.addEventListener('load', function() {
   sakeenahLocate();
+
+  sakeenahLoadAppearanceSettings();
+
+  const savedLanguage =
+    localStorage.getItem('sakeenah_language') || 'ar';
+
+  sakeenahSetLanguage(savedLanguage);
 });
 initPrayerTracker();
 </script>
