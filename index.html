@@ -1709,6 +1709,11 @@ let sakeenahPrayerData = null;
     const currentParts = hijriFormat.formatToParts(today);
     const currentMonth = Number(currentParts.find(p => p.type === 'month').value);
     const currentYear = Number(currentParts.find(p => p.type === 'year').value);
+   document.getElementById('hijriMonthTitle').textContent =
+  new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+    month: 'long',
+    year: 'numeric'
+  }).format(today);
 
     const grid = document.getElementById('hijriCalendarGrid');
     grid.innerHTML = '';
