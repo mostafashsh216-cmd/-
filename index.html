@@ -1579,6 +1579,36 @@ qInit();
 </section>
 <script>
 let sakeenahPrayerData = null;
+ function sakeenahRenderHijri() {
+  const today = new Date();
+
+  try {
+    const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(today);
+
+    const gregorian = new Intl.DateTimeFormat('ar', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(today);
+
+    document.getElementById('hijriDate').textContent = hijri;
+    document.getElementById('gregorianDate').textContent =
+      'الموافق: ' + gregorian;
+
+    document.getElementById('hijriDayInfo').textContent =
+      'يوم ' + new Intl.DateTimeFormat('ar', {
+        weekday: 'long'
+      }).format(today);
+
+  } catch (error) {
+    document.getElementById('hijriDate').textContent =
+      'تعذر عرض التاريخ الهجري';
+  }
+ }
 let sakeenahPrayerTimer = null;
 
 async function sakeenahGetPrayer(url, locationName) {
