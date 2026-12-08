@@ -1691,6 +1691,32 @@ qInit();
 <script>
 let sakeenahPrayerData = null;
  let sakeenahHijriViewDate = new Date();
+ function sakeenahChangeHijriMonth(direction) {
+  const format = new Intl.DateTimeFormat('en-u-ca-islamic-nu-latn', {
+    month: 'numeric',
+    year: 'numeric'
+  });
+
+  const current = format.formatToParts(sakeenahHijriViewDate);
+  const currentMonth = current.find(p => p.type === 'month').value;
+  const currentYear = current.find(p => p.type === 'year').value;
+
+  let date = new Date(sakeenahHijriViewDate);
+
+  for (let i = 0; i < 35; i++) {
+    date.setDate(date.getDate() + direction);
+
+    const parts = format.formatToParts(date);
+    const month = parts.find(p => p.type === 'month').value;
+    const year = parts.find(p => p.type === 'year').value;
+
+    if (month !== currentMonth || year !== currentYear) {
+      sakeenahHijriViewDate = date;
+      sakeenahRenderHijri();
+      return;
+    }
+  }
+ }
  function sakeenahRenderHijri() {
   const today = new Date();
 
