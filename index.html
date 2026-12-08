@@ -1640,6 +1640,12 @@ let sakeenahPrayerData = null;
   const today = new Date();
 
   try {
+    const hijriFormat = new Intl.DateTimeFormat('en-u-ca-islamic-nu-latn', {
+      day: 'numeric',
+      month: 'numeric',
+      year: 'numeric'
+    });
+
     const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
       day: 'numeric',
       month: 'long',
@@ -1660,6 +1666,59 @@ let sakeenahPrayerData = null;
       'يوم ' + new Intl.DateTimeFormat('ar', {
         weekday: 'long'
       }).format(today);
+
+    const currentParts = hijriFormat.formatToParts(today);
+    const currentMonth = Number(currentParts.find(p => p.type === 'month').value);
+    const currentYear = Number(currentParts.find(p => p.type === 'year').value);
+
+    const grid = document.getElementById('hijriCalendarGrid');
+    grid.innerHTML = '';
+
+    const weekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+
+    weekdays.forEach(day => {
+      const cell = document.createElement('div');
+      cell.className = 'hijri-weekday';
+      cell.textContent = day;
+      grid.appendChild(cell);
+    });
+
+    const monthDays = [];
+
+    for (let i = -35; i <= 35; i++) {
+      const date = new Date(today);
+      date.setDate(today.getDate() + i);
+
+      const parts = hijriFormat.formatToParts(date);
+      const month = Number(parts.find(p => p.type === 'month').value);
+      const year = Number(parts.find(p => p.type === 'year').value);
+
+      if (month === currentMonth && year === currentYear) {
+        monthDays.push(date);
+      }
+    }
+
+    if (monthDays.length) {
+      for (let i = 0; i < monthDays[0].getDay(); i++) {
+        const empty = document.createElement('div');
+        empty.className = 'hijri-empty';
+        grid.appendChild(empty);
+      }
+    }
+
+    monthDays.forEach(date => {
+      const cell = document.createElement('div');
+      cell.className = 'hijri-day';
+
+      const dayParts = hijriFormat.formatToParts(date);
+      cell.textContent = dayParts.find(p => p.type === 'day').value;
+
+      if (date.toDateString() === today.toDateString()) {
+        cell.classList.add('today');
+      }
+
+      grid.appendChild(cell);
+    });
 
   } catch (error) {
     document.getElementById('hijriDate').textContent =
