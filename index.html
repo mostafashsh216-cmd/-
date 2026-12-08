@@ -500,6 +500,41 @@ window.addEventListener(
     status.textContent = 'تعذر تحديد موقعك. تحقق من إذن الموقع وحاول مجدداً.';
   }, { enableHighAccuracy: true, timeout: 15000 });
 }
+ function sakeenahSavePrayerSettings() {
+  const settings = {
+    Fajr: document.getElementById('notifyFajr').checked,
+    Dhuhr: document.getElementById('notifyDhuhr').checked,
+    Asr: document.getElementById('notifyAsr').checked,
+    Maghrib: document.getElementById('notifyMaghrib').checked,
+    Isha: document.getElementById('notifyIsha').checked,
+    adhan: document.getElementById('adhanEnabled').checked
+  };
+
+  localStorage.setItem(
+    'sakeenah_prayer_settings',
+    JSON.stringify(settings)
+  );
+
+  document.getElementById('prayerSettingsStatus').textContent =
+    'تم حفظ إعداداتك بنجاح 🌿';
+}
+
+function sakeenahLoadPrayerSettings() {
+  const saved = JSON.parse(
+    localStorage.getItem('sakeenah_prayer_settings') || 'null'
+  );
+
+  if (!saved) return;
+
+  document.getElementById('notifyFajr').checked = saved.Fajr;
+  document.getElementById('notifyDhuhr').checked = saved.Dhuhr;
+  document.getElementById('notifyAsr').checked = saved.Asr;
+  document.getElementById('notifyMaghrib').checked = saved.Maghrib;
+  document.getElementById('notifyIsha').checked = saved.Isha;
+  document.getElementById('adhanEnabled').checked = saved.adhan;
+}
+
+sakeenahLoadPrayerSettings(); 
 </script>
 
 <section id="hadith" class="page">
