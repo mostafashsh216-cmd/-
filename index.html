@@ -731,14 +731,30 @@ window.addEventListener(
 
 #prayer #prayerTimesList {
   display: grid;
-  gap: 9px;
+  gap: 10px;
 }
 
-#prayer #prayerTimesList > div {
-  background: #eaf5ed;
-  border-radius: 12px;
-  padding: 12px;
+#prayer .prayer-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #f4faf5, #e6f2e9);
+  border: 1px solid #d5b45b55;
+  border-radius: 14px;
+  padding: 14px 16px;
   color: #105337;
+  box-shadow: 0 3px 8px rgba(16, 83, 55, 0.06);
+}
+
+#prayer .prayer-time-row b {
+  font-size: 16px;
+}
+
+#prayer .prayer-time-row span {
+  font-size: 17px;
+  font-weight: bold;
+  color: #176b45;
+  direction: ltr;
 }
 
 #prayer label {
