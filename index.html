@@ -846,6 +846,35 @@ timesThirtyFour: '34 times',
       });
     }
   }
+  const adhkar = document.getElementById('adhkar');
+  if (adhkar) {
+    const back = adhkar.querySelector('.back');
+    if (back) back.textContent = t.back;
+
+    setText('#adhkar > .section-title', t.adhkarTitle);
+
+    const categoryButtons = adhkar.querySelectorAll('.flex button');
+    const categoryNames = [t.morning, t.evening, t.sleep, t.afterPrayer];
+
+    categoryButtons.forEach((button, index) => {
+      if (categoryNames[index]) button.textContent = categoryNames[index];
+    });
+
+    const sectionTitles = {
+      'sakeenah-morning': t.morningTitle,
+      'sakeenah-evening': t.eveningTitle,
+      'sakeenah-sleep': t.sleepTitle,
+      'sakeenah-prayer': t.prayerTitle
+    };
+
+    Object.keys(sectionTitles).forEach(id => {
+      const section = document.getElementById(id);
+      if (section) {
+        const heading = section.querySelector('h2');
+        if (heading) heading.textContent = sectionTitles[id];
+      }
+    });
+  }  
   }
         
 
