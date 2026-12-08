@@ -1722,7 +1722,7 @@ let sakeenahPrayerData = null;
         weekday: 'long'
       }).format(today);
 
-    const currentParts = hijriFormat.formatToParts(today);
+const currentParts = hijriFormat.formatToParts(sakeenahHijriViewDate);
     const currentMonth = Number(currentParts.find(p => p.type === 'month').value);
     const currentYear = Number(currentParts.find(p => p.type === 'year').value);
    document.getElementById('hijriMonthTitle').textContent =
