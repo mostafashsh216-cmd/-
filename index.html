@@ -540,6 +540,36 @@ function sakeenahLoadPrayerSettings() {
 }
 
 sakeenahLoadPrayerSettings(); 
+  function sakeenahSetDarkMode(enabled) {
+  document.body.classList.toggle('dark-mode', enabled);
+  localStorage.setItem('sakeenah_dark_mode', enabled);
+}
+
+function sakeenahSetFontSize(size) {
+  document.body.classList.remove('font-small', 'font-medium', 'font-large');
+  document.body.classList.add('font-' + size);
+  localStorage.setItem('sakeenah_font_size', size);
+}
+
+function sakeenahSetLanguage(language) {
+  localStorage.setItem('sakeenah_language', language);
+  alert(language === 'en'
+    ? 'English translation is not available yet.'
+    : 'تم اختيار اللغة العربية 🌿');
+}
+
+function sakeenahLoadAppearanceSettings() {
+  const dark = localStorage.getItem('sakeenah_dark_mode') === 'true';
+  const font = localStorage.getItem('sakeenah_font_size') || 'medium';
+
+  document.getElementById('darkModeToggle').checked = dark;
+  document.getElementById('fontSizeSetting').value = font;
+
+  sakeenahSetDarkMode(dark);
+  sakeenahSetFontSize(font);
+}
+
+sakeenahLoadAppearanceSettings();
 </script>
 
 <section id="hadith" class="page">
