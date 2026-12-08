@@ -1804,31 +1804,6 @@ qInit();
   <button class="action" onclick="document.getElementById('prayerNotificationSettings').hidden = !document.getElementById('prayerNotificationSettings').hidden">
   ⚙️ إعدادات التنبيهات والأذان
   </button>
-<div class="card" id="prayerNotificationSettings" hidden>
-  <h2>🔔 إعدادات التنبيهات والأذان</h2>
-  <p>اختر الصلوات التي تريد استقبال تنبيه عند دخول وقتها</p>
-
-  <label><input type="checkbox" id="notifyFajr" checked> تنبيه الفجر</label><br>
-  <label><input type="checkbox" id="notifyDhuhr" checked> تنبيه الظهر</label><br>
-  <label><input type="checkbox" id="notifyAsr" checked> تنبيه العصر</label><br>
-  <label><input type="checkbox" id="notifyMaghrib" checked> تنبيه المغرب</label><br>
-  <label><input type="checkbox" id="notifyIsha" checked> تنبيه العشاء</label>
-
-  <hr>
-  <label>
-    <input type="checkbox" id="adhanEnabled" checked>
-    🔊 تشغيل صوت الأذان
-  </label>
-
-  <p class="small">يمكنك كتم صوت الأذان مع إبقاء التنبيهات مفعّلة.</p>
-  <button class="action" onclick="sakeenahSavePrayerSettings()">
-    حفظ الإعدادات
-  </button>
-  <p id="prayerSettingsStatus"></p>
-  </div>
-  <div class="note">
-    موقعك لا يُستخدم إلا بعد موافقتك.
-  </div>
 </section>
 <section id="hijri" class="page">
   <button class="back" onclick="showPage('home')">→ الرئيسية</button>
