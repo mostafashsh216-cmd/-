@@ -825,6 +825,45 @@ window.addEventListener(
   color: #105337;
   box-shadow: 0 4px 12px rgba(16, 83, 55, 0.07);
 }
+   /* شبكة التقويم الهجري */
+#hijriCalendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  direction: rtl;
+  margin-top: 18px;
+}
+
+#hijriCalendarGrid .hijri-weekday {
+  color: #8b7540;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 8px 1px;
+}
+
+#hijriCalendarGrid .hijri-day {
+  background: #eaf5ed;
+  color: #105337;
+  border: 1px solid #d5b45b55;
+  border-radius: 10px;
+  min-height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#hijriCalendarGrid .hijri-day.today {
+  background: #176b45;
+  color: #ffffff;
+  border: 2px solid #d5b45b;
+  box-shadow: 0 3px 8px #10533733;
+}
+
+#hijriCalendarGrid .hijri-empty {
+  min-height: 40px;
+}
   </style>
 
   <script>
