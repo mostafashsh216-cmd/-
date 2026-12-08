@@ -644,18 +644,178 @@ function sakeenahSetLanguage(language) {
 
   document.getElementById('languageSetting').value = language;
     }
-  
+ 
+function sakeenahSetLanguage(language) {
+  localStorage.setItem('sakeenah_language', language);
 
-function sakeenahLoadAppearanceSettings() {
-  const dark = localStorage.getItem('sakeenah_dark_mode') === 'true';
-  const font = localStorage.getItem('sakeenah_font_size') || 'medium';
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
 
-  document.getElementById('darkModeToggle').checked = dark;
-  document.getElementById('fontSizeSetting').value = font;
+  const translations = {
+    ar: {
+      brand: '🌿 سكينة',
+      subtitle: 'رفيقك للذكر والقرآن والصلاة',
+      home: 'الرئيسية',
+      settings: 'إعدادات سكينة',
+      greeting: '🌙 أهلاً بك في سكينة',
+      welcome: 'مساحةٌ لطمأنينة قلبك',
+      discover: '✨ اكتشف سكينة',
+      tasbih: 'عداد الاستغفار',
+      adhkar: 'الأذكار اليومية',
+      quran: 'القرآن الكريم',
+      hadith: 'أحاديث نبوية',
+      achievements: 'إنجازاتي',
+      names: 'أسماء الله الحسنى',
+      qibla: 'بوصلة القبلة',
+      hijri: 'التقويم الهجري',
+      prayer: 'مواقيت الصلاة',
+      appearance: '🌙 المظهر',
+      dark: 'تفعيل الوضع الليلي',
+      font: '🔠 حجم الخط',
+      language: '🌐 اللغة',
+      about: '🌿 عن سكينة',
+      back: '→ الرئيسية',
+      tasbihHint: 'اضغط الزر كلما استغفرت',
+      countUnit: 'استغفارة',
+      istighfar: 'استغفر الله',
+      reset: 'تصفير',
+      saved: 'يُحفظ العدد على هذا الجهاز في هذا المتصفح.',
+      extraTitle: '📿 أذكار التسبيح',
+      extraHint: 'اختر الذكر وابدأ بالتسبيح',
+      tap: 'تسبيح',
+      dhikrNames: [
+        'سبحان الله',
+        'الحمد لله',
+        'الله أكبر',
+        'لا إله إلا الله',
+        'اللهم صلِّ على محمد'
+      ]
+    },
+    en: {
+      brand: '🌿 Sakeenah',
+      subtitle: 'Your companion for Dhikr, Quran and prayer',
+      home: 'Home',
+      settings: 'Sakeenah Settings',
+      greeting: '🌙 Welcome to Sakeenah',
+      welcome: 'A space for peace of heart',
+      discover: '✨ Discover Sakeenah',
+      tasbih: 'Istighfar Counter',
+      adhkar: 'Daily Adhkar',
+      quran: 'The Holy Quran',
+      hadith: 'Prophetic Hadiths',
+      achievements: 'My Achievements',
+      names: 'Names of Allah',
+      qibla: 'Qibla Compass',
+      hijri: 'Hijri Calendar',
+      prayer: 'Prayer Times',
+      appearance: '🌙 Appearance',
+      dark: 'Enable Dark Mode',
+      font: '🔠 Font Size',
+      language: '🌐 Language',
+      about: '🌿 About Sakeenah',
+      back: '→ Home',
+      tasbihHint: 'Tap the button each time you seek forgiveness',
+      countUnit: 'Istighfar',
+      istighfar: 'I seek forgiveness from Allah',
+      reset: 'Reset',
+      saved: 'Your count is saved on this device in this browser.',
+      extraTitle: '📿 Tasbih Dhikr',
+      extraHint: 'Choose a dhikr and start remembering Allah',
+      tap: 'Count',
+      dhikrNames: [
+        'Glory be to Allah',
+        'Praise be to Allah',
+        'Allah is the Greatest',
+        'There is no god but Allah',
+        'O Allah, send blessings upon Muhammad'
+      ]
+    }
+  };
 
-  sakeenahSetDarkMode(dark);
-  sakeenahSetFontSize(font);
-}
+  const t = translations[language] || translations.ar;
+
+  const setText = (selector, value) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = value;
+  };
+
+  const brand = document.querySelector('.brand');
+  if (brand && brand.childNodes[0]) {
+    brand.childNodes[0].textContent = t.brand;
+  }
+  setText('.brand small', t.subtitle);
+
+  setText('#home .greeting div div', t.greeting);
+  setText('#home .greeting h1', t.welcome);
+  setText('#home .section-title', t.discover);
+
+  const tiles = document.querySelectorAll('#home .tile');
+  const keys = [
+    'prayer', 'tasbih', 'adhkar', 'quran',
+    'hadith', 'achievements', 'names', 'qibla', 'hijri'
+  ];
+
+  tiles.forEach((tile, index) => {
+    if (keys[index]) {
+      const title = tile.querySelector('b');
+      if (title) title.textContent = t[keys[index]];
+    }
+  });
+
+  const settingsTitle = document.querySelector('#settings h1');
+  if (settingsTitle) settingsTitle.textContent = '⚙️ ' + t.settings;
+
+  const settingsCards = document.querySelectorAll('#settings .card h2');
+  if (settingsCards[1]) settingsCards[1].textContent = t.appearance;
+  if (settingsCards[2]) settingsCards[2].textContent = t.font;
+  if (settingsCards[3]) settingsCards[3].textContent = t.language;
+  if (settingsCards[4]) settingsCards[4].textContent = t.about;
+
+  const darkLabel = document.querySelector('#darkModeToggle')?.parentElement;
+  if (darkLabel) darkLabel.lastChild.textContent = ' ' + t.dark;
+
+  document.getElementById('languageSetting').value = language;
+
+  const tasbih = document.getElementById('tasbih');
+  if (tasbih) {
+    const back = tasbih.querySelector('.back');
+    if (back) back.textContent = t.back;
+
+    setText('#tasbih .counter h1', t.tasbih);
+    setText('#tasbih .counter .sub', t.tasbihHint);
+
+    const counterSubs = document.querySelectorAll('#tasbih .counter .sub');
+    if (counterSubs[1]) counterSubs[1].textContent = t.countUnit;
+
+    const counterButtons = document.querySelectorAll('#tasbih .counter .action');
+    if (counterButtons[0]) counterButtons[0].textContent = t.istighfar;
+    if (counterButtons[1]) counterButtons[1].textContent = t.reset;
+
+    setText('#tasbih .counter .small', t.saved);
+
+    const extra = document.getElementById('extraTasbih');
+    if (extra) {
+      const extraCard = extra.parentElement;
+      const heading = extraCard.querySelector('h2');
+      const hint = extraCard.querySelector('.sub');
+
+      if (heading) heading.textContent = t.extraTitle;
+      if (hint) hint.textContent = t.extraHint;
+
+      extra.querySelectorAll('.card').forEach((card, index) => {
+        const name = card.querySelector('h3');
+        const buttons = card.querySelectorAll('button');
+
+        if (name && t.dhikrNames[index]) {
+          name.textContent = t.dhikrNames[index];
+        }
+        if (buttons[0]) buttons[0].textContent = t.tap;
+        if (buttons[1]) buttons[1].textContent = t.reset;
+      });
+    }
+  }
+  }
+        
 
 sakeenahLoadAppearanceSettings();
 </script>
