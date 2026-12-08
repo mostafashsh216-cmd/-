@@ -786,6 +786,45 @@ window.addEventListener(
   text-align: center;
   margin-top: 16px;
 }
+   /* تنسيق التقويم الهجري */
+#hijri {
+  text-align: center;
+}
+
+#hijri #hijriCalendarCard {
+  background: linear-gradient(145deg, #105337, #176b45);
+  border: 1px solid #d5b45b;
+  border-radius: 22px;
+  padding: 28px 18px;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(16, 83, 55, 0.16);
+}
+
+#hijri #hijriCalendarCard p {
+  color: #e8e2c8;
+  font-size: 15px;
+}
+
+#hijri #hijriDate {
+  color: #f1d88b;
+  font-size: 27px;
+  margin: 20px 0;
+  line-height: 1.7;
+}
+
+#hijri #gregorianDate {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+#hijri .card:not(#hijriCalendarCard) {
+  background: #f8fbf7;
+  border: 1px solid #d5b45b66;
+  border-radius: 18px;
+  padding: 20px;
+  color: #105337;
+  box-shadow: 0 4px 12px rgba(16, 83, 55, 0.07);
+}
   </style>
 
   <script>
