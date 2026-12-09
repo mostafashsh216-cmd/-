@@ -1,1 +1,104 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>SHAM WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17231c;color:white;font-family:Arial;overflow:hidden}
+#game{height:100dvh;position:relative;overflow:hidden;
+background:linear-gradient(#83b8d1 0%,#d4d6a1 48%,#536d43 49%,#344a31 100%)}
+#sun{position:absolute;top:9%;right:15%;width:65px;height:65px;border-radius:50%;background:#ffe3a0;box-shadow:0 0 50px #ffe3a0}
+.mountain{position:absolute;bottom:47%;width:120%;height:130px;background:#778b80;clip-path:polygon(0 100%,20% 10%,35% 75%,55% 0,75% 85%,90% 25%,100% 100%)}
+#road{position:absolute;bottom:0;left:20%;width:60%;height:53%;background:#55585a;transform:perspective(220px) rotateX(8deg)}
+#road:after{content:"";position:absolute;left:49%;height:100%;border-left:5px dashed #eee}
+.house{position:absolute;bottom:38%;width:105px;height:90px;background:#d3b58d;border:3px solid #92775d}
+.house:before{content:"";position:absolute;top:-37px;left:-8px;border-left:55px solid transparent;border-right:55px solid transparent;border-bottom:40px solid #845c43}
+.house:after{content:"";position:absolute;bottom:0;left:40px;width:23px;height:43px;background:#604b3c}
+#car{position:absolute;bottom:12%;left:43%;font-size:65px;z-index:5;transition:transform .1s}
+#person{position:absolute;bottom:12%;left:48%;font-size:42px;z-index:5;display:none}
+#hud{position:absolute;top:15px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:10}
+.panel{background:#10251dcc;padding:12px;border-radius:12px}
+#controls{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;z-index:20}
+.pad{display:flex;gap:10px}
+button{border:1px solid #ffffff66;background:#173b30dd;color:white;border-radius:16px;padding:16px;font-size:20px;min-width:55px;touch-action:none}
+#menu{position:absolute;inset:0;background:#101c20dd;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center}
+#menu h1{font-size:38px;color:#e7c477}
+#menu button{background:#a87936;font-size:18px;padding:15px 35px}
+#mode{font-size:13px;color:#f4d999}
+</style>
+</head>
+<body>
+<div id="game">
+<div id="sun"></div>
+<div class="mountain"></div>
+<div class="house" style="left:3%"></div>
+<div class="house" style="right:3%;bottom:43%"></div>
+<div class="house" style="left:5%;bottom:57%;transform:scale(.7)"></div>
+<div id="road"></div>
+<div id="car">🚗</div>
+<div id="person">🧍</div>
+<div id="hud">
+<div class="panel">🇸🇾 SHAM WORLD<br><small>دير عطية</small></div>
+<div class="panel" id="mode">وضع القيادة</div>
+</div>
+<div id="controls">
+<div class="pad">
+<button id="left">⬅️</button>
+<button id="right">➡️</button>
+</div>
+<div class="pad">
+<button id="up">⬆️</button>
+<button id="down">⬇️</button>
+</div>
+<button id="change">🚶</button>
+</div>
+<div id="menu">
+<div>
+<h1>SHAM WORLD</h1>
+<p>عالمك السوري المفتوح 🇸🇾</p>
+<p>دير عطية تنتظرك</p>
+<button id="start">ابدأ اللعب</button>
+</div>
+</div>
+</div>
+<script>
+const car=document.getElementById('car');
+const person=document.getElementById('person');
+const mode=document.getElementById('mode');
+let x=43,y=12,walking=false;
+function move(dx,dy){
+x=Math.max(5,Math.min(85,x+dx));
+y=Math.max(5,Math.min(35,y+dy));
+let obj=walking?person:car;
+obj.style.left=x+'%';
+obj.style.bottom=y+'%';
+}
+function hold(id,dx,dy){
+let b=document.getElementById(id);
+let timer;
+b.addEventListener('pointerdown',e=>{
+e.preventDefault();move(dx,dy);
+timer=setInterval(()=>move(dx,dy),100);
+});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(timer)));
+}
+hold('left',-2,0);
+hold('right',2,0);
+hold('up',0,2);
+hold('down',0,-2);
+document.getElementById('change').onclick=()=>{
+walking=!walking;
+car.style.display=walking?'none':'block';
+person.style.display=walking?'block':'none';
+mode.textContent=walking?'وضع المشي':'وضع القيادة';
+};
+document.getElementById('start').onclick=()=>{
+document.getElementById('menu').style.display='none';
+};
+</script>
+</body>
+</html>
+
